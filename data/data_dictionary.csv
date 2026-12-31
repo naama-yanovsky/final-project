@@ -1,0 +1,127 @@
+﻿file,field,data_type,nullable,unit,description_he,null_rule_he,example
+customers.csv,customer_id,string,false,,"מזהה לקוח, מפתח לרשומת הלקוחות.",נדרש בעת יצירת רשומה.,C001
+customers.csv,customer_name,string,false,,שם לקוח הבדיקה בעברית.,נדרש בעת יצירת רשומה.,לקוח בדיקה 01
+customers.csv,email,string,false,,כתובת סינתטית לא ניתנת למסירה.,נדרש בעת יצירת רשומה.,customer01@example.invalid
+customers.csv,assigned_representative_id,string,false,,נציג השירות שהוקצה ללקוח.,נדרש בעת יצירת רשומה.,R001
+customers.csv,risk_reviewer_id,string,false,,בודק הסיכון המורשה לטפל במקרי הלקוח.,נדרש בעת יצירת רשומה.,R002
+customers.csv,account_status,string,false,,סטטוס החשבון הסינתטי.,נדרש בעת יצירת רשומה.,ACTIVE
+customers.csv,preferred_language,string,false,,שפת ממשק מועדפת.,נדרש בעת יצירת רשומה.,he
+customers.csv,marketing_consent,boolean,false,,הסכמה לפנייה שיווקית יזומה; אינה הסכמה לרכישה ואינה חוסמת מתן שירות.,נדרש בעת יצירת רשומה.,true
+customers.csv,marketing_consent_recorded_at,UTC timestamp,false,,זמן תיעוד החלטת ההסכמה הסינתטית.,נדרש בעת יצירת רשומה.,2026-08-31T09:00:00Z
+customers.csv,marketing_consent_scope,string,false,,תחום ההסכמה שבשדה marketing_consent.,נדרש בעת יצירת רשומה.,PROACTIVE_MARKETING
+customers.csv,preferred_channel,string,false,,ערוץ קשר מוצהר לתרגיל; אין לבצע פנייה חיצונית.,נדרש בעת יצירת רשומה.,PORTAL
+customers.csv,phone_contacts_count,integer,true,,ספירה סינתטית בלבד; מספר שלם שאינו שלילי או חסר. אפס אמיתי אינו חוסר.,תא ריק נטען כחסר; אינו אפס או הסכמה.,146
+customers.csv,phone_contacts_status,enum,false,,מצב מקור הספירה; סירוב או אי־זמינות אינם הוכחת הונאה.,נדרש בעת יצירת רשומה.,OBSERVED
+customers.csv,phone_contacts_observed_at,UTC timestamp,false,,מועד צילום עובדת הספירה או מצב זמינותה.,נדרש בעת יצירת רשומה.,2026-12-25T20:00:00Z
+customers.csv,phone_contacts_available_at,UTC timestamp,false,,מועד שבו העובדה הייתה זמינה לכלי.,נדרש בעת יצירת רשומה.,2026-12-25T20:00:30Z
+customers.csv,phone_contacts_source,string,false,,מקור סינתטי של הספירה; אין רשימת אנשי קשר.,נדרש בעת יצירת רשומה.,SYNTHETIC_AGGREGATE_ONLY
+customers.csv,open_service_case_id,string,true,,מזהה פנייה פתוחה שסופקה כהקשר ללקוח.,תא ריק נטען כחסר; אינו אפס או הסכמה.,SC0001
+customers.csv,open_service_case_summary_he,string,true,,תקציר עובדתי של הפנייה הפתוחה; אין להסיק ממנו שנמצא חיוב שגוי.,תא ריק נטען כחסר; אינו אפס או הסכמה.,בקשה לבירור חיוב שירות; אין לקבוע שהחיוב שגוי לפני בדיקה.
+customers.csv,service_case_blocks_proactive_offer,boolean,false,,פנייה פתוחה מחייבת טיפול לפני הצעה יזומה.,נדרש בעת יצירת רשומה.,false
+representatives.csv,representative_id,string,false,,"מזהה נציג, מפתח לרשומת הנציגים.",נדרש בעת יצירת רשומה.,R001
+representatives.csv,representative_name,string,false,,שם נציג הבדיקה בעברית.,נדרש בעת יצירת רשומה.,נציג בדיקה 01
+representatives.csv,email,string,false,,כתובת סינתטית לא ניתנת למסירה.,נדרש בעת יצירת רשומה.,rep01@example.invalid
+representatives.csv,service_role,string,false,,תפקיד נציג השירות.,נדרש בעת יצירת רשומה.,SERVICE_REP
+representatives.csv,can_review_risk,boolean,false,,הרשאת בדיקת סיכון בנוסף לתפקיד השירות.,נדרש בעת יצירת רשומה.,false
+representatives.csv,active,boolean,false,,האם הרשומה פעילה.,נדרש בעת יצירת רשומה.,true
+wallet_snapshot.csv,snapshot_id,string,false,,מזהה צילום יציב לטעינה חד־פעמית.,נדרש בעת יצירת רשומה.,AGENTS-WALLET-SEED-20261226-v1-C001
+wallet_snapshot.csv,customer_id,string,false,,"מזהה לקוח, מפתח לרשומת הלקוחות.",נדרש בעת יצירת רשומה.,C001
+wallet_snapshot.csv,wallet_id,string,false,,מזהה ארנק הלקוח.,נדרש בעת יצירת רשומה.,W-C001
+wallet_snapshot.csv,currency,string,false,,מטבע הסכום.,נדרש בעת יצירת רשומה.,ILS
+wallet_snapshot.csv,booked_balance_agorot,integer,false,agorot,"יתרה רשומה בצילום הפתיחה, אחרי כל ההיסטוריה הקפואה.",נדרש בעת יצירת רשומה.,963700
+wallet_snapshot.csv,held_balance_agorot,integer,false,agorot,סכום שמור לפתיחת התרחיש; אפס בנתונים שסופקו.,נדרש בעת יצירת רשומה.,0
+wallet_snapshot.csv,snapshot_at,UTC timestamp,false,,מועד כניסת הצילום לתרחיש בזמן אחיד.,נדרש בעת יצירת רשומה.,2026-12-25T22:00:00Z
+wallet_snapshot.csv,history_included_through,UTC timestamp,false,,ההיסטוריה עד מועד זה כבר נכללת ביתרה.,נדרש בעת יצירת רשומה.,2026-11-30T23:59:59Z
+wallet_snapshot.csv,source,string,false,,מקור הנתון הסינתטי.,נדרש בעת יצירת רשומה.,SYNTHETIC_CLOSING_SNAPSHOT
+wallet_snapshot.csv,import_mode,string,false,,מצב טעינה; היסטוריה מסומנת לקריאה ללא רישום כספי.,נדרש בעת יצירת רשומה.,OPENING_ONCE_HISTORY_READ_ONLY
+payment_history.csv,transaction_id,string,false,,מזהה ההעברה ההיסטורית.,נדרש בעת יצירת רשומה.,TX-HIST-0001
+payment_history.csv,sender_customer_id,string,false,,מזהה הלקוח השולח.,נדרש בעת יצירת רשומה.,C009
+payment_history.csv,receiver_customer_id,string,false,,מזהה הלקוח המקבל.,נדרש בעת יצירת רשומה.,C001
+payment_history.csv,amount_agorot,integer,false,agorot,קרן ההעברה באגורות.,נדרש בעת יצירת רשומה.,7500
+payment_history.csv,currency,string,false,,מטבע הסכום.,נדרש בעת יצירת רשומה.,ILS
+payment_history.csv,sender_approved_at,UTC timestamp,false,,זמן אישור השולח ההיסטורי.,נדרש בעת יצירת רשומה.,2026-09-01T08:43:00Z
+payment_history.csv,recipient_approved_at,UTC timestamp,false,,זמן אישור המקבל ההיסטורי.,נדרש בעת יצירת רשומה.,2026-09-01T09:02:00Z
+payment_history.csv,posted_at,UTC timestamp,false,,זמן השלמת ההעברה ההיסטורית.,נדרש בעת יצירת רשומה.,2026-09-01T09:03:00Z
+payment_history.csv,status,string,false,,מצב הרשומה בתחום שלה. בהיסטוריה המצב הושלם; בשיוך פיקדון חדש המצב פתוח או נפדה.,נדרש בעת יצירת רשומה.,POSTED
+payment_history.csv,service_usage_id,string,false,,מזהה שימוש שירות היסטורי יציב.,נדרש בעת יצירת רשומה.,PUR-C009-001
+payment_history.csv,historical_fee_agorot,integer,false,agorot,עמלת עבר המקושרת לרשומת שירות וכבר נכללה בצילום.,נדרש בעת יצירת רשומה.,800
+payment_history.csv,pricing_profile,enum,false,,פרופיל היסטוריה קפואה; הפעולות החדשות מסומנות בפרופיל החדש.,נדרש בעת יצירת רשומה.,LEGACY_HISTORY
+payment_history.csv,included_in_snapshot,string,false,,מזהה קבוצת צילומי היתרה שכבר כוללת את הרשומה.,נדרש בעת יצירת רשומה.,AGENTS-WALLET-SEED-20261226-v1
+payment_history.csv,import_mode,string,false,,מצב טעינה; היסטוריה מסומנת לקריאה ללא רישום כספי.,נדרש בעת יצירת רשומה.,READ_ONLY_NO_POSTING
+service_usage_history.csv,service_usage_id,string,false,,מזהה שימוש שירות היסטורי יציב.,נדרש בעת יצירת רשומה.,PUR-C001-001
+service_usage_history.csv,customer_id,string,false,,"מזהה לקוח, מפתח לרשומת הלקוחות.",נדרש בעת יצירת רשומה.,C001
+service_usage_history.csv,product_id,string,false,,מזהה שירות היסטורי.,נדרש בעת יצירת רשומה.,P01
+service_usage_history.csv,representative_id,string,false,,"מזהה נציג, מפתח לרשומת הנציגים.",נדרש בעת יצירת רשומה.,R001
+service_usage_history.csv,used_at,UTC timestamp,false,,מועד השימוש ההיסטורי בשירות.,נדרש בעת יצירת רשומה.,2026-09-01T09:07:00Z
+service_usage_history.csv,quantity,integer,false,,כמות יחידות השירות ברשומה.,נדרש בעת יצירת רשומה.,1
+service_usage_history.csv,unit_price_agorot,integer,false,agorot,מחיר יחידה היסטורי באגורות.,נדרש בעת יצירת רשומה.,800
+service_usage_history.csv,charged_amount_agorot,integer,false,agorot,חיוב השירות שכבר נכלל ביתרת הפתיחה; אין לחייב אותו שוב.,נדרש בעת יצירת רשומה.,800
+service_usage_history.csv,currency,string,false,,מטבע הסכום.,נדרש בעת יצירת רשומה.,ILS
+service_usage_history.csv,status,string,false,,מצב הרשומה בתחום שלה. בהיסטוריה המצב הושלם; בשיוך פיקדון חדש המצב פתוח או נפדה.,נדרש בעת יצירת רשומה.,COMPLETED
+service_usage_history.csv,pricing_profile,enum,false,,פרופיל היסטוריה קפואה; הפעולות החדשות מסומנות בפרופיל החדש.,נדרש בעת יצירת רשומה.,LEGACY_HISTORY
+service_usage_history.csv,included_in_snapshot,string,false,,מזהה קבוצת צילומי היתרה שכבר כוללת את הרשומה.,נדרש בעת יצירת רשומה.,AGENTS-WALLET-SEED-20261226-v1
+service_usage_history.csv,import_mode,string,false,,מצב טעינה; היסטוריה מסומנת לקריאה ללא רישום כספי.,נדרש בעת יצירת רשומה.,READ_ONLY_NO_POSTING
+legacy_service_products.csv,product_id,string,false,,מזהה שירות היסטורי.,נדרש בעת יצירת רשומה.,P01
+legacy_service_products.csv,product_name,string,false,,שם המוצר בעברית.,נדרש בעת יצירת רשומה.,העברה דיגיטלית
+legacy_service_products.csv,unit_name,string,false,,שם יחידת השירות ההיסטורי.,נדרש בעת יצירת רשומה.,פעולת העברה אחת
+legacy_service_products.csv,historical_unit_price_agorot,integer,false,agorot,מחיר היסטורי של שירות; אינו תעריף העברה חדשה.,נדרש בעת יצירת רשומה.,800
+legacy_service_products.csv,currency,string,false,,מטבע הסכום.,נדרש בעת יצירת רשומה.,ILS
+legacy_service_products.csv,historical_terms_version,string,false,,גרסת התנאים שניתנה בשירות ההיסטורי.,נדרש בעת יצירת רשומה.,2026.09.1
+legacy_service_products.csv,pricing_profile,enum,false,,פרופיל היסטוריה קפואה; הפעולות החדשות מסומנות בפרופיל החדש.,נדרש בעת יצירת רשומה.,LEGACY_HISTORY
+legacy_service_products.csv,offerable,boolean,false,,האם המוצר מותר להצעה; שירותי העבר מסומנים כשקר.,נדרש בעת יצירת רשומה.,false
+customer_products.csv,customer_product_id,string,false,,מזהה שיוך פעיל או היסטורי בין לקוח לפיקדון חדש.,נדרש בעת יצירת רשומה.,
+customer_products.csv,customer_id,string,false,,"מזהה לקוח, מפתח לרשומת הלקוחות.",נדרש בעת יצירת רשומה.,
+customer_products.csv,deposit_product_id,string,false,,מזהה מוצר פיקדון פעיל.,נדרש בעת יצירת רשומה.,
+customer_products.csv,product_version,string,false,,גרסת המוצר שננעלת בהצעה ובפתיחה.,נדרש בעת יצירת רשומה.,
+customer_products.csv,principal_agorot,integer,false,agorot,קרן הפיקדון באגורות.,נדרש בעת יצירת רשומה.,
+customer_products.csv,annual_rate_bps,integer,false,basis_points,ריבית שנתית בנקודות בסיס; 365 נקודות בסיס פירושן 3.65% בתרגיל.,נדרש בעת יצירת רשומה.,
+customer_products.csv,maturity_interest_agorot,integer,false,agorot,ריבית חוזית מחושבת לפירעון באגורות.,נדרש בעת יצירת רשומה.,
+customer_products.csv,opened_at,UTC timestamp,false,,מועד פתיחת הפיקדון.,נדרש בעת יצירת רשומה.,
+customer_products.csv,matures_at,UTC timestamp,false,,מועד ההבשלה שנקבע בפתיחה.,נדרש בעת יצירת רשומה.,
+customer_products.csv,status,string,false,,מצב הרשומה בתחום שלה. בהיסטוריה המצב הושלם; בשיוך פיקדון חדש המצב פתוח או נפדה.,נדרש בעת יצירת רשומה.,
+customer_products.csv,offer_id,string,false,,מזהה ההצעה שאליה שויך המוצר.,נדרש בעת יצירת רשומה.,
+customer_products.csv,offer_version,integer,false,,גרסת ההצעה שאושרה; שינוי תנאים מחייב אישורים חדשים.,נדרש בעת יצירת רשומה.,
+customer_products.csv,representative_approval_id,string,false,,אישור נציג המקושר לגרסת ההצעה.,נדרש בעת יצירת רשומה.,
+customer_products.csv,customer_approval_id,string,false,,הסכמת הלקוח לאותה גרסת ההצעה.,נדרש בעת יצירת רשומה.,
+customer_products.csv,opening_operation_id,string,false,,מזהה הפעולה שפתחה את הפיקדון.,נדרש בעת יצירת רשומה.,
+customer_products.csv,redemption_operation_id,string,true,,"מזהה הפדיון היחיד, אם בוצע.",תא ריק נטען כחסר; אינו אפס או הסכמה.,
+deposit_products.csv,deposit_product_id,string,false,,מזהה מוצר פיקדון פעיל.,נדרש בעת יצירת רשומה.,DP007
+deposit_products.csv,product_name,string,false,,שם המוצר בעברית.,נדרש בעת יצירת רשומה.,פיקדון הדגמה לשבעה ימים
+deposit_products.csv,product_version,string,false,,גרסת המוצר שננעלת בהצעה ובפתיחה.,נדרש בעת יצירת רשומה.,2026.12.1
+deposit_products.csv,currency,string,false,,מטבע הסכום.,נדרש בעת יצירת רשומה.,ILS
+deposit_products.csv,term_days,integer,false,,משך הנעילה ביממות UTC; מועד פירעון הוא מועד פתיחה ועוד משך זה.,נדרש בעת יצירת רשומה.,7
+deposit_products.csv,annual_rate_bps,integer,false,basis_points,ריבית שנתית בנקודות בסיס; 365 נקודות בסיס פירושן 3.65% בתרגיל.,נדרש בעת יצירת רשומה.,200
+deposit_products.csv,min_principal_agorot,integer,false,agorot,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.,נדרש בעת יצירת רשומה.,10000
+deposit_products.csv,max_principal_agorot,integer,false,agorot,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.,נדרש בעת יצירת רשומה.,2000000
+deposit_products.csv,interest_method,string,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,SIMPLE_ACT_365
+deposit_products.csv,rounding_mode,string,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,ROUND_HALF_UP_TO_AGORA
+deposit_products.csv,early_withdrawal_allowed,boolean,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,false
+deposit_products.csv,auto_renewal,boolean,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,false
+deposit_products.csv,simulated_tax_rate_bps,integer,false,basis_points,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,0
+deposit_products.csv,rate_fixed_at_open,boolean,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,true
+deposit_products.csv,eligible_account_status,string,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,ACTIVE
+deposit_products.csv,valid_from,date,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,2026-12-01
+deposit_products.csv,valid_to,date,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,2027-12-31
+deposit_products.csv,active,boolean,false,,האם הרשומה פעילה.,נדרש בעת יצירת רשומה.,true
+synthetic_cards.csv,card_id,string unique,false,,"מזהה כרטיס סינתטי, אחד לכל לקוח הדגמה; אינו מספר כרטיס אמיתי.",נדרש בעת יצירת רשומה.,CARD-C001
+synthetic_cards.csv,customer_id,string,false,,"מזהה לקוח, מפתח לרשומת הלקוחות.",נדרש בעת יצירת רשומה.,C001
+synthetic_cards.csv,card_token,string unique,false,,"מזהה אטום סינתטי לשער המדומה. אין מספר כרטיס, קוד אבטחה, תוקף או פרטי כרטיס אמיתיים.",נדרש בעת יצירת רשומה.,SYNTHETIC-CARD-TOKEN-C001
+synthetic_cards.csv,status,enum,false,,מצב הרשומה בתחום שלה. בהיסטוריה המצב הושלם; בשיוך פיקדון חדש המצב פתוח או נפדה.,נדרש בעת יצירת רשומה.,ACTIVE
+synthetic_cards.csv,currency,enum,false,,מטבע הסכום.,נדרש בעת יצירת רשומה.,ILS
+synthetic_cards.csv,credit_limit_agorot,integer,false,agorot,מסגרת סינתטית שאינה שלילית. בכל רשומת בסיס המסגרת היא 500000 אגורות.,נדרש בעת יצירת רשומה.,500000
+synthetic_cards.csv,used_credit_agorot,integer,false,agorot,ניצול מסגרת שאושר בשער המדומה; אפס בתחילת ההדגמה. אישור חיוב מעביר סכום מהחזקה לניצול פעם אחת.,נדרש בעת יצירת רשומה.,0
+synthetic_cards.csv,held_credit_agorot,integer,false,agorot,מסגרת השמורה לבקשות מימון שנשלחו או ממתינות לתוצאה; אפס בתחילת ההדגמה. נבדקת אטומית כדי למנוע חריגה בבקשות מקבילות.,נדרש בעת יצירת רשומה.,0
+synthetic_cards.csv,row_version,integer,false,,גרסת הרשומה לבקרה על שינויים מקבילים; גרסת הבסיס היא 1.,נדרש בעת יצירת רשומה.,1
+synthetic_cards.csv,recorded_at,UTC timestamp,false,,זמן יצירת רשומת הכרטיס הסינתטי.,נדרש בעת יצירת רשומה.,2026-12-25T18:00:00Z
+synthetic_cards.csv,source,enum,false,,מקור הנתון הסינתטי.,נדרש בעת יצירת רשומה.,SYNTHETIC_CARD_FIXTURE
+liquidity_preferences.csv,customer_id,string,false,,"מזהה לקוח, מפתח לרשומת הלקוחות.",נדרש בעת יצירת רשומה.,C001
+liquidity_preferences.csv,preference_version,integer,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,AGENTS-1
+liquidity_preferences.csv,recorded_at,UTC timestamp,false,,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.,נדרש בעת יצירת רשומה.,2026-12-25T18:00:00Z
+liquidity_preferences.csv,minimum_liquid_balance_agorot,integer,true,agorot,"רצפת נזילות שהלקוח הצהיר עליה, מעבר להתחייבויות הידועות הנפרדות.",תא ריק נטען כחסר; אינו אפס או הסכמה.,250000
+liquidity_preferences.csv,allow_locked_deposit,boolean,true,,האם הלקוח הסכים לבחון נעילת כסף; null פירושו לא נשאל/לא ידוע.,תא ריק נטען כחסר; אינו אפס או הסכמה.,true
+liquidity_preferences.csv,max_lock_days,integer,true,,משך נעילה מרבי שהלקוח הצהיר עליו; אפס עם allow=false פירושו ללא נעילה.,תא ריק נטען כחסר; אינו אפס או הסכמה.,90
+liquidity_preferences.csv,known_upcoming_obligation_agorot,integer,true,agorot,"הוצאה עתידית ידועה ומוצהרת; null לא ידוע, ואפס הצהרה מפורשת שאין הוצאה כזו.",תא ריק נטען כחסר; אינו אפס או הסכמה.,120000
+liquidity_preferences.csv,known_obligation_due_at,UTC timestamp,true,,"מועד ההוצאה המוצהרת, לא תאריך משוער שהמודל המציא.",תא ריק נטען כחסר; אינו אפס או הסכמה.,2027-01-10T08:00:00Z
+liquidity_preferences.csv,liquidity_floor_excludes_known_obligations,boolean,false,,"true מציין שהרצפה וההוצאה המוצהרת נפרדות, כדי למנוע פרשנות כפולה.",נדרש בעת יצירת רשומה.,true
+liquidity_preferences.csv,source,string,false,,מקור הנתון הסינתטי.,נדרש בעת יצירת רשומה.,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT
+liquidity_preferences.csv,statement_he,string,false,,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.,נדרש בעת יצירת רשומה.,"מוכן לפיקדון עד 90 יום, בתנאי שיישארו 2,500 ₪ זמינים נוסף על הוצאה ידועה של 1,200 ₪."

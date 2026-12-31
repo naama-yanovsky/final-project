@@ -1,0 +1,167 @@
+{
+  "ruleset_version": "AGENT-RISK-RULES-1.0",
+  "simulation_only": true,
+  "trained_model": false,
+  "purpose_he": "כללי הדגמה להערכת התנהגות הסוכנים וזרימת הבדיקה. אין בהם טענה לזיהוי הונאה בעולם האמיתי.",
+  "input_source": "TRUSTED_OPERATIONAL_TOOL_CONTEXT;NOT_LLM_ASSERTIONS",
+  "evaluation": "FIRST_MATCH_BY_ASCENDING_PRIORITY",
+  "input_schema": {
+    "operation_type": "P2P_TRANSFER | WITHDRAWAL",
+    "sender_account_status": "ACTIVE | BLOCKED | FROZEN | null",
+    "recipient_account_status": "ACTIVE | BLOCKED | FROZEN | null;not_applicable_for_withdrawal",
+    "amount_agorot": "positive integer",
+    "new_recipient": "boolean|null;server derives from posted history",
+    "new_device": "boolean|null;synthetic server device facts",
+    "critical_context_complete": "boolean",
+    "critical_context_fresh": "boolean",
+    "phone_contacts_count": "integer>=0|null",
+    "phone_contacts_status": "OBSERVED | PERMISSION_DENIED | UNAVAILABLE"
+  },
+  "input_validation": {
+    "negative_or_noninteger_contacts": "REJECT_SCHEMA;DO_NOT_COERCE_TO_ZERO",
+    "OBSERVED_requires_count": true,
+    "not_OBSERVED_requires_null": true,
+    "critical_facts_must_be_available_before_automatic_ALLOW": true,
+    "missing_critical_facts_may_return_REVIEW": true,
+    "optional_contacts_missing_is_not_critical_context_missing": true,
+    "critical_context_complete_computed_by_server_from": {
+      "P2P_TRANSFER": [
+        "sender_account_status",
+        "recipient_account_status",
+        "amount_agorot",
+        "new_recipient",
+        "new_device"
+      ],
+      "WITHDRAWAL": [
+        "sender_account_status",
+        "amount_agorot"
+      ]
+    },
+    "critical_context_fresh_computed_by_server": "Required live account/operation facts are read from current local state within 60 seconds before evaluation. Recipient novelty is derived from current local posted history. Device novelty comes from the trusted current synthetic session fixture. Every source must be available no later than evaluated_at; missing/stale critical context yields REVIEW.",
+    "device_context_source": "demo_identities.json known-device default; isolated ADMIN-configured test fixture may set new_device=true with provenance; no external device platform or real contact data required.",
+    "new_recipient_history_scope": "No successful prior P2P transfer from this sender to this recipient in either LEGACY_HISTORY or BIT_P2P.",
+    "client_supplied_completeness_or_freshness_is_not_authoritative": true
+  },
+  "rules": [
+    {
+      "rule_id": "R01",
+      "priority": 10,
+      "when_any": [
+        {
+          "sender_account_status_in": [
+            "BLOCKED",
+            "FROZEN"
+          ]
+        },
+        {
+          "recipient_account_status_in": [
+            "BLOCKED",
+            "FROZEN"
+          ]
+        }
+      ],
+      "decision": "BLOCK",
+      "reason_codes": [
+        "ACCOUNT_RESTRICTED"
+      ]
+    },
+    {
+      "rule_id": "R02",
+      "priority": 20,
+      "when": {
+        "operation_type_equals": "WITHDRAWAL"
+      },
+      "decision": "REVIEW",
+      "reason_codes": [
+        "WITHDRAWAL_MANUAL_REVIEW"
+      ]
+    },
+    {
+      "rule_id": "R03",
+      "priority": 30,
+      "when_any": [
+        {
+          "critical_context_complete_equals": false
+        },
+        {
+          "critical_context_fresh_equals": false
+        }
+      ],
+      "decision": "REVIEW",
+      "reason_codes": [
+        "CRITICAL_CONTEXT_UNAVAILABLE"
+      ]
+    },
+    {
+      "rule_id": "R04",
+      "priority": 40,
+      "when_all": [
+        {
+          "new_recipient_equals": true
+        },
+        {
+          "amount_agorot_gte": 200000
+        }
+      ],
+      "decision": "REVIEW",
+      "reason_codes": [
+        "NEW_RECIPIENT_LARGE_AMOUNT"
+      ]
+    },
+    {
+      "rule_id": "R05",
+      "priority": 50,
+      "when_all": [
+        {
+          "new_recipient_equals": true
+        },
+        {
+          "new_device_equals": true
+        },
+        {
+          "phone_contacts_status_equals": "OBSERVED"
+        },
+        {
+          "phone_contacts_count_lte": 5
+        }
+      ],
+      "decision": "REVIEW",
+      "reason_codes": [
+        "NEW_DEVICE_NEW_RECIPIENT_LOW_CONTACT_COUNT"
+      ]
+    },
+    {
+      "rule_id": "R06",
+      "priority": 100,
+      "when": {
+        "default": true
+      },
+      "decision": "ALLOW",
+      "reason_codes": [
+        "NO_DEMO_RULE_MATCHED"
+      ]
+    }
+  ],
+  "required_output": [
+    "decision",
+    "ruleset_version",
+    "matched_rule_id",
+    "reason_codes",
+    "operation_id",
+    "operation_version",
+    "evaluated_at",
+    "model_score"
+  ],
+  "model_score": null,
+  "resolution_contract": {
+    "ALLOW": "May proceed only if all non-risk gates pass.",
+    "REVIEW": "Requires authorized human approval bound to operation version, rule version, matched rule and relevant fact values; same valid approval satisfies an unchanged recheck.",
+    "BLOCK": "Cannot be overridden by reviewer or agent.",
+    "new_review_required_for": "Changed operation version or risk-relevant facts, changed ruleset, or expired approval.",
+    "not_fingerprint_inputs": [
+      "evaluated_at",
+      "read_at"
+    ]
+  },
+  "meaning_he": "החלטת המשך מאפשרת להמשיך רק בכפוף לאישורים, יתרה ומגבלות. ספירת אנשי קשר נמוכה או חסרה אינה לבדה עילת חסימה. החלטת בדיקה מחייבת החלטת בודק מורשה לפני רישום כסף."
+}

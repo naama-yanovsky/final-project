@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+runtime/*
+!runtime/.gitkeep
+eval/dry_run/
+course_docs/
+.DS_Store
+CLAUDE.md
+eval/trial/

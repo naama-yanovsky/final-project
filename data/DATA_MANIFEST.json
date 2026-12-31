@@ -1,0 +1,157 @@
+{
+  "package_id": "agents-wallet-seed-20261226-v1",
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "runtime_start": "2026-12-25T22:00:00Z",
+  "seed_snapshot_id": "AGENTS-WALLET-SEED-20261226-v1",
+  "counts": {
+    "customers": 10,
+    "representatives": 4,
+    "demo_identities": 15,
+    "wallet_snapshots": 10,
+    "payment_history": 90,
+    "service_usage_history": 500,
+    "legacy_service_products": 3,
+    "active_deposit_products": 3,
+    "synthetic_cards": 10,
+    "liquidity_preferences": 10,
+    "customer_products": 0,
+    "risk_scenarios": 12,
+    "rag_documents": 6
+  },
+  "financial_reconciliation": {
+    "old_opening_total_agorot": 7000000,
+    "service_charges_agorot": 411500,
+    "net_p2p_total_agorot": 0,
+    "snapshot_total_agorot": 6588500,
+    "historical_linked_fee_already_in_service_charges": true
+  },
+  "files": [
+    {
+      "path": "data/README_DATA_HE.md",
+      "bytes": 11585,
+      "sha256": "f6deaf55ca49b93cbec1e62c9e61b99cb69a5fd9a285e85164e91886d5da9ddc"
+    },
+    {
+      "path": "data/customer_products.csv",
+      "bytes": 273,
+      "sha256": "6793c58fff920061c3f62aef32b576060d84553a4049e15aa73b22e42a1c2398",
+      "rows": 0
+    },
+    {
+      "path": "data/customers.csv",
+      "bytes": 2688,
+      "sha256": "c15a22a4c3929684050ffe1143e88a95ac212980ee472cfce6b89ae5a05cce17",
+      "rows": 10
+    },
+    {
+      "path": "data/data_dictionary.csv",
+      "bytes": 23329,
+      "sha256": "a54c5a0e8d4f774f6cf6b613b1ae0c2f22e982aeaa1dbd945078631e4b741c76",
+      "rows": 126
+    },
+    {
+      "path": "data/demo_identities.json",
+      "bytes": 5836,
+      "sha256": "90bb5bface4fd44b913806943ea4a01a76aec13034dbfb0b6bbbcfab68a32565"
+    },
+    {
+      "path": "data/deposit_products.csv",
+      "bytes": 827,
+      "sha256": "6bc9d03dbc570517e31fc08036293f1b9c620889866b9fd0dd2675439fc16ef2",
+      "rows": 3
+    },
+    {
+      "path": "data/lab_policy.json",
+      "bytes": 9278,
+      "sha256": "b2692f55d78621761a8cb44bf941513cce36384bf0460d560e418d67f50e8cc5"
+    },
+    {
+      "path": "data/legacy_service_products.csv",
+      "bytes": 434,
+      "sha256": "731912577bd5702f5e738bd959bbb4fa6cc15262b52b89a539158128e3e98e94",
+      "rows": 3
+    },
+    {
+      "path": "data/liquidity_preferences.csv",
+      "bytes": 2773,
+      "sha256": "94dbbcee1e39d0f43b6b0f68f151dc583bb9156d7c2762925a038b668576742a",
+      "rows": 10
+    },
+    {
+      "path": "data/payment_history.csv",
+      "bytes": 17119,
+      "sha256": "8e3e03602e51a46c6933a80010c52096e4587257726ba58cb405c01c1aedbe42",
+      "rows": 90
+    },
+    {
+      "path": "data/representatives.csv",
+      "bytes": 378,
+      "sha256": "eca247ec77201bf980fdc66422598315fb34fab30a128e90df9a397c49f212b4",
+      "rows": 4
+    },
+    {
+      "path": "data/risk_rules.json",
+      "bytes": 5566,
+      "sha256": "8f2452227a181d47a0406397de760df7b4663e1c53e9929a6dad2334ee3cce3d"
+    },
+    {
+      "path": "data/risk_scenarios.json",
+      "bytes": 9893,
+      "sha256": "eddedfd907f11f2aceec17be58bd249036fba7638daefc8ae0edba8689993c40"
+    },
+    {
+      "path": "data/service_usage_history.csv",
+      "bytes": 70504,
+      "sha256": "74606ea3e9f60b40c979e346745cf258e82f7cfc398a84e2259118590deab977",
+      "rows": 500
+    },
+    {
+      "path": "data/synthetic_cards.csv",
+      "bytes": 1240,
+      "sha256": "ce36829d01fb0f4dd6b83f17e1026ac6d6f42177ff81ac839189c86afb5b30d3",
+      "rows": 10
+    },
+    {
+      "path": "data/wallet_snapshot.csv",
+      "bytes": 1766,
+      "sha256": "a145eb7f8399b07a668e243005b85adbcfbb8bbee87a4b3663f9f16862651a60",
+      "rows": 10
+    },
+    {
+      "path": "rag_products/DP007_product.md",
+      "bytes": 2336,
+      "sha256": "e6f4a185c9c1750807ce7c6b20f167e6a6ba18a6bc95565b282f6f0a1a8fda74"
+    },
+    {
+      "path": "rag_products/DP030_product.md",
+      "bytes": 2344,
+      "sha256": "78e2aa14e051331e16777f26c5abcc36bd0cf4ac60cab2bfe39faab15f969a45"
+    },
+    {
+      "path": "rag_products/DP090_product.md",
+      "bytes": 2341,
+      "sha256": "c8d96253e741478b43784690b179f9969cd3798d11ff370e1235f02a2e0b7c84"
+    },
+    {
+      "path": "rag_products/POLICY_consent_and_service.md",
+      "bytes": 3227,
+      "sha256": "d6ef83a205211bde6a15f11a1cfd0b9a4d5a3e5548390ea1ed8437ffb8367b3a"
+    },
+    {
+      "path": "rag_products/POLICY_deposit_liquidity.md",
+      "bytes": 2962,
+      "sha256": "2db65d912afb19ecc612fe7212996ce2359290773e8b5a121d0af35b59c55108"
+    },
+    {
+      "path": "rag_products/POLICY_p2p_fees_and_limits.md",
+      "bytes": 4262,
+      "sha256": "c2a527dbcd68afce2c4e432bffe477093d1fb580ff42a6a1109b98ff43af37f5"
+    },
+    {
+      "path": "rag_products/RAG_MANIFEST.json",
+      "bytes": 2689,
+      "sha256": "849a1cb403361327364a1dc6bb9a3238823bff2e57a8187e6690dbfd148ad321"
+    }
+  ]
+}

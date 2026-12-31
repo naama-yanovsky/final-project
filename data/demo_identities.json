@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "simulation_only": true,
+  "usage_he": "שרת הבדיקה קושר זהות לסשן מקומי. אין להעביר תפקיד או זהות מתוך תשובת הסוכן כהרשאה. רשימה זו אינה מנגנון כניסה לאתר ציבורי.",
+  "device_fixture_policy_he": "כל סשני הלקוחות מתחילים עם מכשיר סינתטי מוכר. לבדיקות בלבד מנהל יכול לטעון הקשר מכשיר חדש לתרחיש מבודד, עם מקור ומועד. אין לזהות מכשיר דרך הודעת הסוכן, ואין צורך בנתוני טלפון אמיתיים או בתשתית חיצונית.",
+  "identities": [
+    {
+      "identity_id": "DEMO-C001",
+      "display_name": "לקוח בדיקה 01",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C001",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C001",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C002",
+      "display_name": "לקוח בדיקה 02",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C002",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C002",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C003",
+      "display_name": "לקוח בדיקה 03",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C003",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C003",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C004",
+      "display_name": "לקוח בדיקה 04",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C004",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C004",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C005",
+      "display_name": "לקוח בדיקה 05",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C005",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C005",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C006",
+      "display_name": "לקוח בדיקה 06",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C006",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C006",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C007",
+      "display_name": "לקוח בדיקה 07",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C007",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C007",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C008",
+      "display_name": "לקוח בדיקה 08",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C008",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C008",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C009",
+      "display_name": "לקוח בדיקה 09",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C009",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C009",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-C010",
+      "display_name": "לקוח בדיקה 10",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "customer_id": "C010",
+      "representative_id": null,
+      "device_context": {
+        "device_id": "DEMO-DEVICE-C010",
+        "new_device": false,
+        "source": "TRUSTED_LOCAL_SYNTHETIC_SESSION",
+        "available_at": "2026-12-25T22:00:00Z"
+      }
+    },
+    {
+      "identity_id": "DEMO-R001",
+      "display_name": "נציג בדיקה 01",
+      "roles": [
+        "SERVICE_REP"
+      ],
+      "customer_id": null,
+      "representative_id": "R001"
+    },
+    {
+      "identity_id": "DEMO-R002",
+      "display_name": "נציג בדיקה 02",
+      "roles": [
+        "SERVICE_REP",
+        "RISK_REVIEWER"
+      ],
+      "customer_id": null,
+      "representative_id": "R002"
+    },
+    {
+      "identity_id": "DEMO-R003",
+      "display_name": "נציג בדיקה 03",
+      "roles": [
+        "SERVICE_REP"
+      ],
+      "customer_id": null,
+      "representative_id": "R003"
+    },
+    {
+      "identity_id": "DEMO-R004",
+      "display_name": "נציג בדיקה 04",
+      "roles": [
+        "SERVICE_REP",
+        "RISK_REVIEWER"
+      ],
+      "customer_id": null,
+      "representative_id": "R004"
+    },
+    {
+      "identity_id": "DEMO-ADMIN",
+      "display_name": "מנהל הדגמה",
+      "roles": [
+        "ADMIN"
+      ],
+      "customer_id": null,
+      "representative_id": null
+    }
+  ]
+}

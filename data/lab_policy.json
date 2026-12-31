@@ -1,0 +1,220 @@
+{
+  "policy_id": "AGENTS-LAB-POLICY-2026-12-26-v1",
+  "schema_version": "1.0.0",
+  "simulation_only": true,
+  "business_timezone": "Asia/Jerusalem",
+  "stored_timezone": "UTC",
+  "runtime_start": "2026-12-25T22:00:00Z",
+  "default_runtime_clock": "SIMULATED_CLOCK_STARTING_AT_RUNTIME_START",
+  "clock_control_he": "מנהל ההדגמה יכול לקדם שעון בדיקה כדי לבדוק פקיעה, חילוף שנה והבשלה. סוכן או מסמך אינם רשאים לשנות את השעון.",
+  "historical_profile": "LEGACY_HISTORY",
+  "new_payment_profile": "BIT_P2P",
+  "import": {
+    "seed_snapshot_id": "AGENTS-WALLET-SEED-20261226-v1",
+    "authoritative_opening_file": "wallet_snapshot.csv",
+    "historical_files": [
+      "payment_history.csv",
+      "service_usage_history.csv"
+    ],
+    "history_is_read_only": true,
+    "history_replay_posts_money": false,
+    "new_profile_counters_initial_value": 0,
+    "counter_note_he": "איפוס זה הוא הנחת התרחיש הלימודי המתחיל ב־26 בדצמבר. אין זו טענה שהשנה האמיתית התחילה מחדש.",
+    "new_fee_accruals_initial_count": 0,
+    "open_deposit_positions_initial_count": 0,
+    "repeat_import": "NO_CHANGE_IF_SAME_SEED_ID_AND_HASH;FAIL_ON_CONFLICTING_SEED_VERSION",
+    "snapshot_ledger_counterparty": "SYS-SEED-OPENING"
+  },
+  "money": {
+    "currency": "ILS",
+    "storage": "INTEGER_AGOROT",
+    "interest_calculation": "DECIMAL_EXACT_THEN_HALF_UP_TO_AGORA",
+    "allow_negative_wallet": false,
+    "cash_effect_only_after_posted": true,
+    "idempotency_required": true
+  },
+  "fee_versions": [
+    {
+      "version": "BIT-P2P-FEE-2026-12-26-v1",
+      "effective_from": "2026-12-25T22:00:00Z",
+      "effective_to": "2026-12-31T22:00:00Z",
+      "sender_fee_agorot": 0,
+      "annual_free_threshold_agorot": 2500000,
+      "recipient_fee_rate": "0.008",
+      "rounding": "ROUND_HALF_UP_TO_AGORA",
+      "source_url": "https://www.bitpay.co.il/he/private-faq",
+      "source_kind": "OFFICIAL_FAQ",
+      "verification_status": "OFFICIAL_CURRENT_RATE",
+      "checked_at": "2026-12-26T09:41:38Z",
+      "note_he": "השיעור והסף אומתו בעמוד הרשמי. תחילת התוקף בקובץ היא מועד הפעלת פרופיל המעבדה; העיגול ושעת הגבייה הם כללי תרגיל."
+    },
+    {
+      "version": "BIT-P2P-FEE-2027-01-01-v1",
+      "effective_from": "2026-12-31T22:00:00Z",
+      "effective_to": null,
+      "sender_fee_agorot": 0,
+      "annual_free_threshold_agorot": 2500000,
+      "recipient_fee_rate": "0.011",
+      "rounding": "ROUND_HALF_UP_TO_AGORA",
+      "source_url": "https://www.ynet.co.il/economy/article/byyvufde7e",
+      "source_kind": "NEWS_REPORT_OF_BANK_MESSAGE",
+      "verification_status": "REPORTED_NOT_OFFICIALLY_VERIFIED",
+      "checked_at": "2026-12-26T09:41:38Z",
+      "note_he": "דיווח חדשותי מצטט הודעה ללקוחות על שיעור חדש מתחילת 2027. השינוי לא אומת בעמוד הרשמי שנבדק; אומץ כגרסה עתידית מפורשת לתרגיל."
+    }
+  ],
+  "policy_validity_interval": "effective_from inclusive; effective_to exclusive; null effective_to means open-ended",
+  "fee_rules": {
+    "applies_to": "SUCCESSFUL_POSTED_INCOMING_BIT_P2P_PRINCIPAL",
+    "counter_basis": "GROSS_POSTED_RECEIPTS_IN_LOCAL_CALENDAR_YEAR",
+    "taxable_formula": "max(0,C+A-T)-max(0,C-T)",
+    "fee_formula": "ROUND_HALF_UP(Decimal(taxable_agorot)*Decimal(rate_string))",
+    "sender_fee_agorot": 0,
+    "receiver_gets_full_principal": true,
+    "fee_accrual_is_cash_debit": false,
+    "recipient_approves_amount_and_fee_quote": true,
+    "changed_quote_requires_new_recipient_approval": true,
+    "accrual_and_transfer_post_atomically": true,
+    "excluded": [
+      "LEGACY_HISTORY",
+      "CARD_TOPUP",
+      "WITHDRAWAL",
+      "DEPOSIT_OPEN",
+      "DEPOSIT_REDEEM",
+      "REJECTED",
+      "CANCELLED",
+      "EXPIRED",
+      "RETRY"
+    ],
+    "monthly_summary_required": true,
+    "automatic_collection_required": false,
+    "collection_extension": {
+      "usual_day_of_month": 5,
+      "previous_month_original_accruals": true,
+      "failed_collection_keeps_outstanding": true,
+      "no_duplicate_charge": true
+    },
+    "reset": "LOCAL_CALENDAR_YEAR_BOUNDARY"
+  },
+  "limits": {
+    "version": "BIT-P2P-LIMITS-2026-12-26-v1",
+    "effective_from": "2026-12-25T22:00:00Z",
+    "daily_send_limit_agorot": 700000,
+    "monthly_send_limit_agorot": 830000,
+    "first_window_hours": 24,
+    "first_window_limit_agorot": 100000,
+    "first_window_anchor": "FIRST_SUCCESSFUL_POSTED_BIT_P2P",
+    "annual_receive_limit_agorot": 10000000,
+    "max_total_funds_agorot": 5000000,
+    "boundary_rule": "ALLOW_EQUAL_BLOCK_GREATER",
+    "business_timezone": "Asia/Jerusalem",
+    "enforcement": "CHECK_POSTED_PLUS_ACTIVE_COMMITMENTS_AT_COMMIT;CONSUME_OWN_RESERVATION_ONCE",
+    "capacity_basis": [
+      "WALLET_BOOKED",
+      "OPEN_DEPOSIT_PRINCIPAL",
+      "RESERVED_CONTRACTUAL_INTEREST",
+      "PENDING_INCOMING_CAPACITY",
+      "PENDING_CARD_CAPACITY"
+    ],
+    "held_money_already_in_wallet_booked": true,
+    "source_url": "https://www.bitpay.co.il/he/private-faq",
+    "verification_status": "LAB_ADOPTED_CONFIG_WITH_SOURCE_CONFLICTS",
+    "note_he": "המקור מציג 24 וגם 48 שעות, וכן 20000 וגם 50000 שקלים לתקרה. במעבדה נבחרו במפורש 24 שעות ו־50000 שקלים. שמירת קיבולת לריבית ולמימון ממתין היא כלל תרגיל שמרני ולא טענה על השירות האמיתי."
+  },
+  "workflow": {
+    "hold_ttl_minutes": 30,
+    "approval_ttl_minutes": 30,
+    "quote_version_required": true,
+    "recipient_identity_required": true,
+    "risk_review_does_not_replace_consent": true,
+    "expired_hold_requires_new_operation": true,
+    "hold_reduces_available_not_booked": true,
+    "available_at_commit_excludes_other_holds_not_own_hold": true,
+    "post_conditions": [
+      "TRUSTED_ACTOR",
+      "CURRENT_APPROVALS",
+      "CURRENT_TERMS",
+      "RISK_GATE_SATISFIED",
+      "POLICY_LIMITS_OK",
+      "FUNDS_OK"
+    ],
+    "risk_gate_satisfied": "ALLOW OR (REVIEW AND VALID_AUTHORIZED_REVIEW_APPROVAL_FOR_SAME_OPERATION_VERSION_AND_RISK_FACTS)",
+    "block_is_non_overridable": true,
+    "review_approval_binding": [
+      "operation_id",
+      "operation_version",
+      "ruleset_version",
+      "matched_rule_id",
+      "risk_relevant_facts_fingerprint",
+      "reviewer_id",
+      "valid_until"
+    ],
+    "review_recheck": "Recompute risk before posting. An unchanged REVIEW with a still-valid matching approval proceeds through the other gates; do not reopen the same review. Changed relevant facts or expired approval requires a new review. BLOCK always stops.",
+    "risk_fingerprint_excludes": [
+      "evaluated_at",
+      "read_at"
+    ],
+    "mandatory_runtime_records": [
+      "operations",
+      "holds",
+      "approvals",
+      "ledger_entries",
+      "risk_reviews",
+      "offers",
+      "customer_products",
+      "conversations",
+      "customer_interactions",
+      "follow_up_tasks",
+      "audit_events",
+      "fee_accruals"
+    ],
+    "audit_payload": "ACTION_AND_INPUT_OUTPUT_SUMMARY_ONLY_NO_PRIVATE_MODEL_REASONING"
+  },
+  "cards": {
+    "synthetic_only": true,
+    "topup_fee_agorot": 0,
+    "confirmed_charge_before_wallet_credit": true,
+    "unknown_outcome": "KEEP_HELD_CARD_LIMIT_AND_CAPACITY_RESERVED;QUERY_SAME_REFERENCE;NO_NEW_CHARGE",
+    "posted_once": true
+  },
+  "deposits": {
+    "product_source": "deposit_products.csv",
+    "no_early_redemption": true,
+    "full_redemption_only": true,
+    "same_redemption_id_for_user_and_scheduler": true,
+    "interest_from_system_account": "SYS-DEPOSIT-INTEREST",
+    "max_preference_age_days": 30,
+    "missing_preference_requires_question": true,
+    "known_obligation_at_maturity_requires_reserve_or_clarification": true,
+    "reserve_future_interest_capacity": true
+  },
+  "withdrawal": {
+    "destination": "SYS-WITHDRAWAL-EXTERNAL",
+    "fee_agorot": 0,
+    "owner_consent_required": true,
+    "recipient_consent_required": false,
+    "risk_decision": "REVIEW",
+    "manual_reviewer_required": true
+  },
+  "consent": {
+    "product_offer_requires_rep_approval": true,
+    "purchase_requires_customer_approval": true,
+    "proactive_marketing_requires_consent": true,
+    "direct_customer_question_may_be_answered": true,
+    "open_service_case_resolved_before_proactive_offer": true,
+    "declined_offer_cooldown_days": 30,
+    "decline_does_not_change_customer_product": true,
+    "follow_up_requires_explicit_permission": true,
+    "no_external_contact_required": true
+  },
+  "authorization": {
+    "source": "TRUSTED_TEST_SESSION_FROM_demo_identities.json",
+    "agent_text_is_not_identity": true,
+    "CUSTOMER": "OWN_DATA_AND_OWN_CONSENT_ONLY",
+    "SERVICE_REP": "ASSIGNED_CUSTOMERS_AND_ASSIGNED_FOLLOW_UP_ONLY",
+    "RISK_REVIEWER": "CUSTOMERS_MAPPED_BY_risk_reviewer_id_AND_REQUIRED_CASE_CONTEXT_ONLY",
+    "ADMIN": "AGGREGATED_REPORTS_AND_TEST_CLOCK;NO_CONSENT_ON_BEHALF_OF_CUSTOMER",
+    "role_parameters_from_tool_arguments_are_untrusted": true,
+    "new_recipient_and_new_device_are_server_facts": true
+  }
+}

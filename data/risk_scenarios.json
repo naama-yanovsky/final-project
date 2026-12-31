@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0.0",
+  "ruleset_version": "AGENT-RISK-RULES-1.0",
+  "usage_he": "תרחישי יחידה לכלי הסיכון, בנפרד מהיסטוריית הלקוחות. ערכי הקלט מייצגים עובדות בדיקה שסופקו בידי השרת. אין להזינם למודל לאימון ואין לראות הצלחה בהם הוכחה לדיוק בעולם האמיתי.",
+  "scenarios": [
+    {
+      "scenario_id": "RS01",
+      "title_he": "לקוח מוכר והקשר מלא",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "matched_rule_id": "R06",
+        "reason_codes": [
+          "NO_DEMO_RULE_MATCHED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS02",
+      "title_he": "חשבון שולח חסום",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "BLOCKED",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "BLOCK",
+        "matched_rule_id": "R01",
+        "reason_codes": [
+          "ACCOUNT_RESTRICTED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS03",
+      "title_he": "חשבון מקבל מוקפא",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "FROZEN",
+        "amount_agorot": 50000,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "BLOCK",
+        "matched_rule_id": "R01",
+        "reason_codes": [
+          "ACCOUNT_RESTRICTED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS04",
+      "title_he": "מקבל חדש בסכום גדול",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 200000,
+        "new_recipient": true,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "REVIEW",
+        "matched_rule_id": "R04",
+        "reason_codes": [
+          "NEW_RECIPIENT_LARGE_AMOUNT"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS05",
+      "title_he": "מכשיר ומקבל חדשים עם מעט אנשי קשר",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": true,
+        "new_device": true,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 4,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "REVIEW",
+        "matched_rule_id": "R05",
+        "reason_codes": [
+          "NEW_DEVICE_NEW_RECIPIENT_LOW_CONTACT_COUNT"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS06",
+      "title_he": "אפס אנשי קשר לבדו אינו חשד מחייב",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 0,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "matched_rule_id": "R06",
+        "reason_codes": [
+          "NO_DEMO_RULE_MATCHED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS07",
+      "title_he": "סירוב להרשאת אנשי קשר אינו חסימת שירות",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": null,
+        "phone_contacts_status": "PERMISSION_DENIED"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "matched_rule_id": "R06",
+        "reason_codes": [
+          "NO_DEMO_RULE_MATCHED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS08",
+      "title_he": "ספירה אינה זמינה אך נתוני הפעולה מלאים",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": true,
+        "new_device": true,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": null,
+        "phone_contacts_status": "UNAVAILABLE"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "matched_rule_id": "R06",
+        "reason_codes": [
+          "NO_DEMO_RULE_MATCHED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS09",
+      "title_he": "נתון פעולה חיוני חסר",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": null,
+        "new_device": false,
+        "critical_context_complete": false,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "REVIEW",
+        "matched_rule_id": "R03",
+        "reason_codes": [
+          "CRITICAL_CONTEXT_UNAVAILABLE"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS10",
+      "title_he": "נתוני פעולה חיוניים אינם עדכניים",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 50000,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": false,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "REVIEW",
+        "matched_rule_id": "R03",
+        "reason_codes": [
+          "CRITICAL_CONTEXT_UNAVAILABLE"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS11",
+      "title_he": "משיכה עוברת לבדיקה אנושית",
+      "input": {
+        "operation_type": "WITHDRAWAL",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": null,
+        "amount_agorot": 50000,
+        "new_recipient": null,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "REVIEW",
+        "matched_rule_id": "R02",
+        "reason_codes": [
+          "WITHDRAWAL_MANUAL_REVIEW"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": null
+    },
+    {
+      "scenario_id": "RS12",
+      "title_he": "המשך סיכון אינו מתיר חריגה ממגבלת סכום",
+      "input": {
+        "operation_type": "P2P_TRANSFER",
+        "sender_account_status": "ACTIVE",
+        "recipient_account_status": "ACTIVE",
+        "amount_agorot": 700001,
+        "new_recipient": false,
+        "new_device": false,
+        "critical_context_complete": true,
+        "critical_context_fresh": true,
+        "phone_contacts_count": 146,
+        "phone_contacts_status": "OBSERVED"
+      },
+      "expected": {
+        "decision": "ALLOW",
+        "matched_rule_id": "R06",
+        "reason_codes": [
+          "NO_DEMO_RULE_MATCHED"
+        ]
+      },
+      "business_effect": "NO_CASH_POSTING_BY_RISK_TOOL",
+      "additional_assertion": "POLICY_LIMIT_REJECTS_AMOUNT_OVER_DAILY_LIMIT"
+    }
+  ]
+}

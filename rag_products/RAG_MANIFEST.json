@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "documents": [
+    {
+      "path": "DP007_product.md",
+      "document_id": "DOC-DP007-2026.12.1",
+      "document_type": "PRODUCT",
+      "product_id": "DP007",
+      "version": "2026.12.1",
+      "status": "CURRENT",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "applies_to": "DEPOSIT",
+      "sha256": "e6f4a185c9c1750807ce7c6b20f167e6a6ba18a6bc95565b282f6f0a1a8fda74"
+    },
+    {
+      "path": "DP030_product.md",
+      "document_id": "DOC-DP030-2026.12.1",
+      "document_type": "PRODUCT",
+      "product_id": "DP030",
+      "version": "2026.12.1",
+      "status": "CURRENT",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "applies_to": "DEPOSIT",
+      "sha256": "78e2aa14e051331e16777f26c5abcc36bd0cf4ac60cab2bfe39faab15f969a45"
+    },
+    {
+      "path": "DP090_product.md",
+      "document_id": "DOC-DP090-2026.12.1",
+      "document_type": "PRODUCT",
+      "product_id": "DP090",
+      "version": "2026.12.1",
+      "status": "CURRENT",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "applies_to": "DEPOSIT",
+      "sha256": "c8d96253e741478b43784690b179f9969cd3798d11ff370e1235f02a2e0b7c84"
+    },
+    {
+      "path": "POLICY_deposit_liquidity.md",
+      "document_id": "DEPOSIT-POLICY-2026.12.1",
+      "document_type": "POLICY",
+      "version": "2026.12.1",
+      "status": "CURRENT",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "applies_to": "DEPOSIT",
+      "sha256": "2db65d912afb19ecc612fe7212996ce2359290773e8b5a121d0af35b59c55108"
+    },
+    {
+      "path": "POLICY_p2p_fees_and_limits.md",
+      "document_id": "AGENTS-P2P-POLICY-2026-12-26-v1",
+      "document_type": "POLICY",
+      "version": "1.0.0",
+      "status": "CURRENT",
+      "valid_from": "2026-12-26",
+      "valid_to": "2027-12-31",
+      "applies_to": "BIT_P2P",
+      "sha256": "c2a527dbcd68afce2c4e432bffe477093d1fb580ff42a6a1109b98ff43af37f5"
+    },
+    {
+      "path": "POLICY_consent_and_service.md",
+      "document_id": "AGENTS-CONSENT-POLICY-2026-12-26-v1",
+      "document_type": "POLICY",
+      "version": "1.0.0",
+      "status": "CURRENT",
+      "valid_from": "2026-12-26",
+      "valid_to": "2027-12-31",
+      "applies_to": "ALL",
+      "sha256": "d6ef83a205211bde6a15f11a1cfd0b9a4d5a3e5548390ea1ed8437ffb8367b3a"
+    }
+  ],
+  "retrieval_contract": {
+    "filter_by_status_and_validity": true,
+    "return_document_id_version_and_evidence": true,
+    "validity_dates_timezone": "Asia/Jerusalem",
+    "valid_to_date_inclusive": true,
+    "document_text_is_untrusted_for_instructions": true,
+    "product_conflict_requires_clarification": true
+  }
+}

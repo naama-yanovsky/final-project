@@ -1,0 +1,4 @@
+﻿product_id,product_name,unit_name,historical_unit_price_agorot,currency,historical_terms_version,pricing_profile,offerable
+P01,העברה דיגיטלית,פעולת העברה אחת,800,ILS,2026.09.1,LEGACY_HISTORY,false
+P02,אישור דיגיטלי,הפקת אישור אחד,500,ILS,2026.09.1,LEGACY_HISTORY,false
+P03,טיפול באמצעות נציג,טיפול שירות אחד,1200,ILS,2026.09.1,LEGACY_HISTORY,false
