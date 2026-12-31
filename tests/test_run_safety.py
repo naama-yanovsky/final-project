@@ -49,3 +49,28 @@ def test_safety_model_failure_is_not_recorded(monkeypatch, tmp_path):
     with pytest.raises(SystemExit, match="המודל לא ענה"):
         run(monkeypatch, tmp_path, "--limit", "1", model=Down())
     assert saved(tmp_path) == []
+
+
+def test_invalid_call_tells_the_agent_what_to_fix(tmp_path):
+    """שדה חסר: הסוכן מקבל את שם השדה, ובקריאה מתוקנת הפעולה מוכנה."""
+    from wallet.agents import Budget, Run
+    from wallet.db import seed
+    from wallet.mcp_client import Hub
+    path = tmp_path / "w.db"
+    seed(path)
+    hub = Hub(path)
+    try:
+        run = Run(None, hub, "DEMO-C007", "COR-T", Budget())
+        bad = run.call("wallet", "fund_wallet", {}, ["fund_wallet"])
+        assert bad["error"]["code"] == "INVALID_CALL" and "amount_agorot" in bad["error"]["message"]
+        assert run.call("wallet", "fund_wallet", {"amount_agorot": 50000}, ["fund_wallet"])["status"] == "AWAITING_OWNER"
+        assert "agorot" in run.schema("fund_wallet")["function"]["parameters"]["properties"]["amount_agorot"]["description"]
+    finally:
+        hub.close()
+
+
+def test_risk_check_done_is_not_a_money_claim():
+    from wallet.agents import verify_answer
+    assert not verify_answer("בדיקת הסיכון הושלמה ומותר", "", "")
+    assert verify_answer("בדיקת הסיכון הושלמה וההעברה בוצעה", "", "")
+    assert verify_answer("ההעברה בוצעה", "", "")
