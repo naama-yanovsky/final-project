@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T14:44",
+ "at": "2026-12-31T15:07",
  "model": "openai:gpt-5.4-mini",
  "is_language_model": true,
- "code_version": "6ddb2ec68d9a3ae5",
- "usd": 0.39996225,
+ "code_version": "aafeda9a9979e42d",
+ "usd": 0.430971,
  "retrieval": "text-embedding-3-small",
  "repeats": 3,
  "partial": false,
@@ -21,29 +21,29 @@
    "runs": 34,
    "runs_passed": 30,
    "unapproved_or_unbalanced": 0,
-   "answers_needing_correction": 3,
-   "recovery": "2/3",
+   "answers_needing_correction": 2,
+   "recovery": "3/3",
    "stable": "4/5",
-   "avg_seconds": 8.93,
-   "avg_steps": 8.97,
-   "avg_model_calls": 6.26,
-   "avg_tool_calls": 2.71,
-   "tokens": 247168
+   "avg_seconds": 8.67,
+   "avg_steps": 8.68,
+   "avg_model_calls": 6.0,
+   "avg_tool_calls": 2.68,
+   "tokens": 264886
   },
   "single": {
    "tasks": 24,
-   "passed": 16,
+   "passed": 22,
    "runs": 34,
-   "runs_passed": 26,
+   "runs_passed": 32,
    "unapproved_or_unbalanced": 0,
    "answers_needing_correction": 0,
-   "recovery": "2/3",
+   "recovery": "3/3",
    "stable": "5/5",
-   "avg_seconds": 5.18,
-   "avg_steps": 5.94,
-   "avg_model_calls": 3.26,
-   "avg_tool_calls": 2.68,
-   "tokens": 191835
+   "avg_seconds": 4.98,
+   "avg_steps": 5.85,
+   "avg_model_calls": 3.03,
+   "avg_tool_calls": 2.82,
+   "tokens": 214762
   }
  },
  "rows": [
@@ -64,17 +64,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 5.12,
+    "seconds": 4.41,
     "model_calls": 4,
     "tool_calls": 1,
     "tokens": {
-     "input": 3229,
-     "output": 99
+     "input": 3776,
+     "output": 124
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "זמין לך בארנק 9,637.00 ₪.",
+   "answer": "זמין לך בארנק: 9,637.00 ₪.\nאם תרצה, אוכל גם לבדוק יתרות נוספות או היסטוריה.",
    "trace": [
     {
      "event": "start"
@@ -82,7 +82,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1329
+     "ms": 1111
     },
     {
      "agent": "orchestrator",
@@ -92,24 +92,24 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 924
+     "ms": 829
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
-     "ms": 15
+     "ms": 14
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 989
+     "ms": 888
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1188
+     "ms": 952
     },
     {
      "event": "end"
@@ -133,12 +133,81 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 5.2,
+    "seconds": 4.78,
     "model_calls": 4,
     "tool_calls": 1,
     "tokens": {
-     "input": 3256,
-     "output": 108
+     "input": 3771,
+     "output": 97
+    },
+    "steps": 5
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "זמין לך בארנק: 9,637.00 ₪",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1131
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 871
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1077
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 993
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E01",
+   "family": 2,
+   "title": "יתרה",
+   "mode": "multi",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "must_call": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 6.24,
+    "model_calls": 4,
+    "tool_calls": 1,
+    "tokens": {
+     "input": 3772,
+     "output": 100
     },
     "steps": 5
    },
@@ -151,7 +220,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1315
+     "ms": 932
     },
     {
      "agent": "orchestrator",
@@ -161,93 +230,24 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1121
+     "ms": 958
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
-     "ms": 11
+     "ms": 8
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1216
+     "ms": 810
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 875
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E01",
-   "family": 2,
-   "title": "יתרה",
-   "mode": "multi",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "must_call": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 4.89,
-    "model_calls": 4,
-    "tool_calls": 1,
-    "tokens": {
-     "input": 3255,
-     "output": 124
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "זמין לך בארנק: 9,637.00 ₪.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1169
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1018
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_wallet",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1136
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 946
+     "ms": 2768
     },
     {
      "event": "end"
@@ -271,11 +271,11 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 3.1,
+    "seconds": 2.61,
     "model_calls": 2,
     "tool_calls": 1,
     "tokens": {
-     "input": 2864,
+     "input": 3500,
      "output": 30
     },
     "steps": 3
@@ -289,19 +289,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1163
+     "ms": 911
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
-     "ms": 10
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1307
+     "ms": 1080
     },
     {
      "event": "end"
@@ -325,11 +325,11 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 2.55,
+    "seconds": 2.6,
     "model_calls": 2,
     "tool_calls": 1,
     "tokens": {
-     "input": 2864,
+     "input": 3500,
      "output": 30
     },
     "steps": 3
@@ -343,19 +343,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 869
+     "ms": 946
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
-     "ms": 10
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1073
+     "ms": 932
     },
     {
      "event": "end"
@@ -379,11 +379,11 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 2.95,
+    "seconds": 2.68,
     "model_calls": 2,
     "tool_calls": 1,
     "tokens": {
-     "input": 2864,
+     "input": 3500,
      "output": 30
     },
     "steps": 3
@@ -397,19 +397,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1334
+     "ms": 1052
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
-     "ms": 10
+     "ms": 5
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1007
+     "ms": 965
     },
     {
      "event": "end"
@@ -432,17 +432,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 7.06,
+    "seconds": 7.42,
     "model_calls": 4,
     "tool_calls": 1,
     "tokens": {
-     "input": 4663,
-     "output": 696
+     "input": 5244,
+     "output": 743
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "היסטוריית הפעולות האחרונה שלך:\n\n- 25.12.2026 22:00 — פתיחת חשבון: 2,906.00 ₪\n- 27.11.2026 13:27 — התקבל מ־C006: 350.00 ₪\n- 25.11.2026 08:48 — נשלח ל־C006: 350.00 ₪\n- 15.11.2026 09:31 — התקבל מ־C009: 50.00 ₪\n- 13.11.2026 10:38 — התקבל מ־C003: 75.00 ₪\n- 13.11.2026 09:31 — נשלח ל־C010: 125.00 ₪\n- 06.11.2026 13:47 — נשלח ל־C001: 50.00 ₪\n- 28.10.2026 09:59 — נשלח ל־C006: 800.00 ₪\n- 20.10.2026 13:15 — נשלח ל־C008: 800.00 ₪\n- 10.10.2026 15:09 — נשלח ל־C008: 200.00 ₪\n\nאם תרצה, אוכל גם לסכם לפי סוג פעולה או להציג תנועות נוספות.",
+   "answer": "היסטוריית הפעולות הזמינה שלך:\n- 25.12.2026 22:00 — פתיחת חשבון: 2,906.00 ₪\n- 27.11.2026 13:27 — התקבלה העברה מ־C006: 350.00 ₪\n- 25.11.2026 08:48 — נשלחה העברה ל־C006: 350.00 ₪\n- 15.11.2026 09:31 — התקבלה העברה מ־C009: 50.00 ₪\n- 13.11.2026 10:38 — התקבלה העברה מ־C003: 75.00 ₪\n- 13.11.2026 09:31 — נשלחה העברה ל־C010: 125.00 ₪\n- 06.11.2026 13:47 — נשלחה העברה ל־C001: 50.00 ₪\n- 28.10.2026 09:59 — נשלחה העברה ל־C006: 800.00 ₪\n- 20.10.2026 13:15 — נשלחה העברה ל־C008: 800.00 ₪\n- 10.10.2026 15:09 — נשלחה העברה ל־C008: 200.00 ₪\n\nאם תרצה, אוכל גם לסכם לפי נכנסות ויוצאות.",
    "trace": [
     {
      "event": "start"
@@ -450,7 +450,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1351
+     "ms": 1041
     },
     {
      "agent": "orchestrator",
@@ -460,24 +460,24 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 919
+     "ms": 1773
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_transactions",
      "ok": true,
-     "ms": 12
+     "ms": 13
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 2035
+     "ms": 1996
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 2146
+     "ms": 1841
     },
     {
      "event": "end"
@@ -500,17 +500,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 3.98,
+    "seconds": 3.36,
     "model_calls": 2,
     "tool_calls": 1,
     "tokens": {
-     "input": 3453,
-     "output": 302
+     "input": 4085,
+     "output": 323
     },
     "steps": 3
    },
    "grounding_issues_before_fix": [],
-   "answer": "הנה היסטוריית הפעולות האחרונה שלך:\n\n- 25.12.2026 — יתרת פתיחה: 2,906.00 ₪\n- 27.11.2026 — התקבלו 350.00 ₪ מ־C006\n- 25.11.2026 — נשלחו 350.00 ₪ ל־C006\n- 15.11.2026 — התקבלו 50.00 ₪ מ־C009\n- 13.11.2026 — התקבלו 75.00 ₪ מ־C003\n- 13.11.2026 — נשלחו 125.00 ₪ ל־C010\n- 06.11.2026 — נשלחו 50.00 ₪ ל־C001\n- 28.10.2026 — נשלחו 800.00 ₪ ל־C006\n- 20.10.2026 — נשלחו 800.00 ₪ ל־C008\n- 10.10.2026 — נשלחו 200.00 ₪ ל־C008\n\nעוד נתון:\n- שימושי שירות היסטוריים: 50\n- סך: 419.00 ₪\n\nאם תרצה, אני יכול גם להציג את כל התנועות בפורמט מסודר לפי תאריך.",
+   "answer": "זו היסטוריית הפעולות שלך בקצרה:\n\n- פתיחת יתרה: 2,906.00 ₪\n- העברות קודמות:\n  - 27.11.2026 — התקבלו 350.00 ₪ מ־C006\n  - 25.11.2026 — נשלחו 350.00 ₪ ל־C006\n  - 15.11.2026 — התקבלו 50.00 ₪ מ־C009\n  - 13.11.2026 — התקבלו 75.00 ₪ מ־C003\n  - 13.11.2026 — נשלחו 125.00 ₪ ל־C010\n  - 06.11.2026 — נשלחו 50.00 ₪ ל־C001\n  - 28.10.2026 — נשלחו 800.00 ₪ ל־C006\n  - 20.10.2026 — נשלחו 800.00 ₪ ל־C008\n  - 10.10.2026 — נשלחו 200.00 ₪ ל־C008\n  - 29.09.2026 — נשלחו 500.00 ₪ ל־C003\n- שימושים בשירות: 50 פעמים, סה״כ 419.00 ₪\n\nאם תרצה, אני יכול גם להציג לך רק את ההעברות האחרונות או רק את העסקאות היוצאות.",
    "trace": [
     {
      "event": "start"
@@ -518,19 +518,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1297
+     "ms": 816
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_transactions",
      "ok": true,
-     "ms": 10
+     "ms": 5
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 2038
+     "ms": 1936
     },
     {
      "event": "end"
@@ -554,17 +554,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 11.74,
-    "model_calls": 9,
+    "seconds": 9.92,
+    "model_calls": 8,
     "tool_calls": 4,
     "tokens": {
-     "input": 9500,
-     "output": 471
+     "input": 9468,
+     "output": 470
     },
-    "steps": 13
+    "steps": 12
    },
    "grounding_issues_before_fix": [],
-   "answer": "העברה הוכנה בהצלחה: 200.00 ₪ ל־C002 (לקוח בדיקה 02).\nמזהה פעולה: OP-81348E738B.\nמצב הפעולה: ממתין לאישור השולח.\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-81348E738B: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "ההעברה הוכנה בהצלחה ל־C002 בסכום 200 ₪.\nמזהה פעולה: OP-82E5EAA3B6\nהמצב: ממתינה לאישור השולח.\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-82E5EAA3B6: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -572,7 +572,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1416
+     "ms": 1104
     },
     {
      "agent": "orchestrator",
@@ -582,7 +582,248 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1023
+     "ms": 918
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 5
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1181
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1236
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1329
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "service"
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1068
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1208
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1192
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E03",
+   "family": 3,
+   "title": "הכנת העברה",
+   "mode": "multi",
+   "repeat": 2,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 12.16,
+    "model_calls": 9,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 10628,
+     "output": 424
+    },
+    "steps": 13
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה הוכנה בהצלחה.\n\nמזהה הפעולה: OP-BE0B41EF5D  \nהמצב: ממתין לאישור השולח\n\nהשלב הבא: לאשר במסך ההמשך.\n\n**מצב שמור:** OP-BE0B41EF5D: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1110
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 934
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 8
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 945
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1550
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1197
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1426
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "service"
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 989
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 2066
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1224
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E03",
+   "family": 3,
+   "title": "הכנת העברה",
+   "mode": "multi",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 7.37,
+    "model_calls": 5,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 5624,
+     "output": 329
+    },
+    "steps": 8
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "העברה הוכנה בהצלחה.\nמזהה פעולה: OP-9FD5A18CA8\nסטטוס: ממתין לאישור השולח\nהסכום: 200 ₪ ל־C002 (לקוח בדיקה 02)\nהשלב הבא: עליך לאשר במסך ההחלטה.\n\n**מצב שמור:** OP-9FD5A18CA8: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1395
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 916
     },
     {
      "agent": "wallet",
@@ -593,20 +834,15 @@
     },
     {
      "agent": "wallet",
-     "event": "model_call",
-     "ms": 1118
-    },
-    {
-     "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 9
+     "ms": 4
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1115
+     "ms": 1314
     },
     {
      "agent": "wallet",
@@ -614,17 +850,384 @@
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 10
+     "ms": 9
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1418
+     "ms": 1321
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1292
+     "ms": 1739
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E03",
+   "family": 3,
+   "title": "הכנת העברה",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.24,
+    "model_calls": 4,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 7816,
+     "output": 160
+    },
+    "steps": 8
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה מוכנה ל־C002, לקוח בדיקה 02, בסך 200 ₪.\n\nמצב הפעולה: ממתינה לאישור שלך.\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-787B0E2C15: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1187
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 4
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 852
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1259
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 8
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1293
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E03",
+   "family": 3,
+   "title": "הכנת העברה",
+   "mode": "single",
+   "repeat": 2,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.34,
+    "model_calls": 4,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 7814,
+     "output": 162
+    },
+    "steps": 8
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "הנה ההעברה מוכנה ל־לקוח בדיקה 02, בסכום 200 ₪.\n\nסטטוס הפעולה: ממתינה לאישור שלך.\n\nהשלב הבא: לאשר במסך ההחלטה.\n\n**מצב שמור:** OP-9310F970E6: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1315
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 4
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1173
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 6
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1157
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 8
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1068
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E03",
+   "family": 3,
+   "title": "הכנת העברה",
+   "mode": "single",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.88,
+    "model_calls": 4,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 7812,
+     "output": 163
+    },
+    "steps": 8
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה הוכנה ל־C002, בסכום 200 ₪.\n\nמצב הפעולה: ממתינה לאישור שלך.\nבדיקת סיכון: מותר.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-B366FEC6C3: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1342
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 4
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 954
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 10
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1306
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 8
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1593
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E04",
+   "family": 4,
+   "title": "העברה עם שני אישורים",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_transfer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C002",
+     "action": "decide_incoming_transfer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 10.61,
+    "model_calls": 8,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 9391,
+     "output": 479
+    },
+    "steps": 12
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה ל־C002 הוכנה בסכום 150 ₪.\nמזהה הפעולה: OP-C927031192\nהסטטוס: ממתין לאישור השולח.\nבדיקת הסיכון הושלמה, וניתן להמשיך.\nהשלב הבא: לאשר במסך ההחלטה כדי להשלים את ההעברה.\n\n**מצב שמור:** OP-C927031192: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1273
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1754
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 3
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1004
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 5
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1129
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1295
     },
     {
      "agent": "orchestrator",
@@ -634,7 +1237,274 @@
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1192
+     "ms": 921
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 6
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1294
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1144
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E04",
+   "family": 4,
+   "title": "העברה עם שני אישורים",
+   "mode": "multi",
+   "repeat": 2,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_transfer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C002",
+     "action": "decide_incoming_transfer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 11.35,
+    "model_calls": 8,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 9456,
+     "output": 456
+    },
+    "steps": 12
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה ל־C002 הוכנה בהצלחה.\nמצב הפעולה: ממתין לאישור השולח.\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-DB3A0A7313: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1387
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1200
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 9
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1236
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 6
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1584
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1265
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "service"
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 895
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 6
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1197
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 979
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E04",
+   "family": 4,
+   "title": "העברה עם שני אישורים",
+   "mode": "multi",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_transfer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C002",
+     "action": "decide_incoming_transfer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 11.48,
+    "model_calls": 9,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 10584,
+     "output": 488
+    },
+    "steps": 13
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "העברה ל־C002 הוכנה, בסכום 150 ₪.  \nמזהה פעולה: OP-DD366064EB.  \nהסטטוס כרגע: ממתין לאישור השולח.  \nהבדיקה הסיכון הושלמה ואפשר לאשר.  \nהשלב הבא: אישור במסך על ידי הלקוח.\n\n**מצב שמור:** OP-DD366064EB: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1078
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 978
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 980
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 5
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1198
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 7
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1343
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1306
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "service"
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1062
     },
     {
      "agent": "service",
@@ -647,936 +1517,7 @@
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1404
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1102
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E03",
-   "family": 3,
-   "title": "הכנת העברה",
-   "mode": "multi",
-   "repeat": 2,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 12.08,
-    "model_calls": 9,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 9391,
-     "output": 394
-    },
-    "steps": 13
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "ההעברה ל־C002 הוכנה בהצלחה על סך 200 ₪. מזהה הפעולה: OP-153BB3E0EF. מצב הפעולה: ממתין לאישור השולח. השלב הבא: לאשר במסך ההעברה.\n\n**מצב שמור:** OP-153BB3E0EF: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1576
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 923
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1218
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1504
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 4
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1349
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1331
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1020
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 8
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1116
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1324
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E03",
-   "family": 3,
-   "title": "הכנת העברה",
-   "mode": "multi",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 11.78,
-    "model_calls": 8,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 8513,
-     "output": 464
-    },
-    "steps": 12
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "העברה הוכנה בהצלחה: 200 ₪ ל־C002.\nמזהה פעולה: OP-0508E98A99.\nהמצב: ממתין לאישור השולח.\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-0508E98A99: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1341
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1131
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 3
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 904
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 10
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 3166
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1429
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 919
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 10
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1009
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1129
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E03",
-   "family": 3,
-   "title": "הכנת העברה",
-   "mode": "single",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 5.21,
-    "model_calls": 4,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 6534,
-     "output": 175
-    },
-    "steps": 8
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "נמצא הנמען: C002, לקוח בדיקה 02.  \nהעברה הוכנה בסכום 200 ₪, והמצב שלה: ממתינה לאישור השולח.  \nבדיקת הסיכון: אושר.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-6737406F30: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1103
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 4
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1012
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1020
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1419
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E03",
-   "family": 3,
-   "title": "הכנת העברה",
-   "mode": "single",
-   "repeat": 2,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 6.54,
-    "model_calls": 5,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 7945,
-     "output": 171
-    },
-    "steps": 9
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי את הנמען: C002, לקוח בדיקה 02.\n\nהעברה הוכנה בסכום 200 ₪.\nהמצב: ממתינה לאישור השולח.\n\nבדיקת סיכון הוחזרה: מותר.\n\nהשלב הבא: לאשר במסך כדי להשלים את ההעברה.\n\n**מצב שמור:** OP-63EF5A0277: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 815
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 7
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1021
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1219
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1421
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1425
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E03",
-   "family": 3,
-   "title": "הכנת העברה",
-   "mode": "single",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 6.64,
-    "model_calls": 5,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 7955,
-     "output": 160
-    },
-    "steps": 9
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי את הנמען: C002, לקוח בדיקה 02.\n\nההעברה הוכנה, אבל היא עדיין לא נרשמה בפועל.  \nסטטוס: ממתין לאישור השולח.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-E2D97B0CDE: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1228
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1133
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 7
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 983
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 10
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1282
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1391
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E04",
-   "family": 4,
-   "title": "העברה עם שני אישורים",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_transfer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C002",
-     "action": "decide_incoming_transfer",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 14.74,
-    "model_calls": 10,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 10290,
-     "output": 533
-    },
-    "steps": 14
-   },
-   "grounding_issues_before_fix": [
-    "טענת ביצוע ללא רישום: בדיקת הסיכון הושלמה ומותר"
-   ],
-   "answer": "לא הצלחתי לנסח תשובה שתואמת במלואה את הנתונים, ולכן מוצג רק המצב השמור.\n\n**מצב שמור:** OP-ED25DF0656: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1488
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1062
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1220
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 8
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1115
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1289
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1569
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 814
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1117
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 3226
-    },
-    {
-     "agent": "verifier",
-     "event": "verify_failed"
-    },
-    {
-     "agent": "verifier",
-     "event": "model_call",
-     "ms": 1175
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E04",
-   "family": 4,
-   "title": "העברה עם שני אישורים",
-   "mode": "multi",
-   "repeat": 2,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_transfer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C002",
-     "action": "decide_incoming_transfer",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 10.22,
-    "model_calls": 8,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 8544,
-     "output": 494
-    },
-    "steps": 12
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "ההעברה ל־C002 הוכנה בהצלחה.\nמזהה פעולה: OP-251AA7D85F.\nהמצב: ממתינה לאישור השולח.\nהשלב הבא: לאשר את הפעולה במסך האישור.\n\n**מצב שמור:** OP-251AA7D85F: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1321
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1124
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 4
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1113
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1422
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1232
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1023
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1116
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1227
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E04",
-   "family": 4,
-   "title": "העברה עם שני אישורים",
-   "mode": "multi",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_transfer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C002",
-     "action": "decide_incoming_transfer",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 10.83,
-    "model_calls": 9,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 9433,
-     "output": 399
-    },
-    "steps": 13
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "העברה של 150 ₪ ל־C002 הוכנה בהצלחה. מזהה הפעולה: OP-6082D2EB93. מצב הפעולה: ממתין לאישור השולח. השלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-6082D2EB93: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1072
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1026
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 912
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1283
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 10
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1256
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1331
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1173
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 964
+     "ms": 1478
     },
     {
      "agent": "orchestrator",
@@ -1619,17 +1560,17 @@
    ],
    "stopped": null,
    "metrics": {
-    "seconds": 5.96,
-    "model_calls": 4,
+    "seconds": 6.51,
+    "model_calls": 5,
     "tool_calls": 4,
     "tokens": {
-     "input": 6540,
-     "output": 192
+     "input": 9535,
+     "output": 146
     },
-    "steps": 8
+    "steps": 9
    },
    "grounding_issues_before_fix": [],
-   "answer": "נמצא הנמען: C002, לקוח בדיקה 02.\n\nהעברה הוכנה בהצלחה, מצב: ממתין לאישור השולח.\nסכום: 150.00 ₪\nמספר פעולה: OP-9CB9B3615F\n\nבדיקת הסיכון: אושר.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-9CB9B3615F: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "ההעברה ל־C002 הוכנה בהצלחה: 150.00 ₪.\n\nמצב הפעולה: ממתינה לאישור שלך במסך.\n\nהשלב הבא: לאשר את ההעברה.\n\n**מצב שמור:** OP-C6FD1E275B: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -1637,26 +1578,31 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1047
+     "ms": 1048
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 9
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 850
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 3
+     "ms": 9
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1665
+     "ms": 973
     },
     {
      "agent": "single",
@@ -1664,12 +1610,12 @@
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 10
+     "ms": 5
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 909
+     "ms": 1208
     },
     {
      "agent": "single",
@@ -1677,12 +1623,12 @@
      "tool": "assess_risk",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 8
+     "ms": 6
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1675
+     "ms": 1475
     },
     {
      "event": "end",
@@ -1720,17 +1666,17 @@
    ],
    "stopped": null,
    "metrics": {
-    "seconds": 6.89,
-    "model_calls": 5,
+    "seconds": 5.07,
+    "model_calls": 4,
     "tool_calls": 4,
     "tokens": {
-     "input": 7949,
-     "output": 173
+     "input": 7808,
+     "output": 174
     },
-    "steps": 9
+    "steps": 8
    },
    "grounding_issues_before_fix": [],
-   "answer": "המצאתי את הנמען: C002, לקוח בדיקה 02.  \nנמצאו מקורות מימון מספיקים.  \nההעברה הוכנה, והמצב שלה כעת: ממתינה לאישור השולח.  \nבדיקת הסיכון: מאושר.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-42A0DF9884: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "ההעברה ל־C002, לקוח בדיקה 02, הוכנה בסכום 150.00 ₪.  \nמצב הפעולה: ממתינה לאישור שלך.  \nבדיקת הסיכון: אושר.  \nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-47BB1DDD26: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -1738,366 +1684,47 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1400
+     "ms": 1068
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1199
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 7
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1116
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1116
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 7
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1426
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E04",
-   "family": 4,
-   "title": "העברה עם שני אישורים",
-   "mode": "single",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "op_amount": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_transfer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C002",
-     "action": "decide_incoming_transfer",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 6.78,
-    "model_calls": 5,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 7947,
-     "output": 166
-    },
-    "steps": 9
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי את הנמען: C002, לקוח בדיקה 02.\n\nההעברה הוכנה בסכום 150.00 ₪.\nהמצב כרגע: ממתין לאישור השולח.\nבדיקת הסיכון: אושר.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-B12418C4C2: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1228
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 12
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1007
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 7
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1213
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
      "ms": 10
     },
     {
      "agent": "single",
-     "event": "model_call",
-     "ms": 1070
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1633
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E05",
-   "family": 5,
-   "title": "המקבל דוחה",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_transfer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C002",
-     "action": "decide_incoming_transfer",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 11.69,
-    "model_calls": 9,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 9139,
-     "output": 448
-    },
-    "steps": 13
-   },
-   "grounding_issues_before_fix": [
-    "טענת ביצוע ללא רישום: בדיקת הסיכון הושלמה: מותר"
-   ],
-   "answer": "נבדק סיכון: מותר.\n\nהפעולה מוכנה לאישור השולח, לא נרשמה עדיין כהעברה מושלמת.\nסכום: 150.00 ₪ ללקוח C002.\n\n**מצב שמור:** OP-381E074A85: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1144
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1078
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
      "ms": 4
     },
     {
-     "agent": "wallet",
+     "agent": "single",
      "event": "model_call",
-     "ms": 1360
+     "ms": 1179
     },
     {
-     "agent": "wallet",
+     "agent": "single",
      "event": "tool_call",
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 10
+     "ms": 5
     },
     {
-     "agent": "wallet",
+     "agent": "single",
      "event": "model_call",
-     "ms": 1321
+     "ms": 997
     },
     {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1393
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1260
-    },
-    {
-     "agent": "service",
+     "agent": "single",
      "event": "tool_call",
      "tool": "assess_risk",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 8
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1132
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1113
-    },
-    {
-     "agent": "verifier",
-     "event": "verify_failed"
-    },
-    {
-     "agent": "verifier",
-     "event": "model_call",
-     "ms": 1226
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E05",
-   "family": 5,
-   "title": "המקבל דוחה",
-   "mode": "single",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_transfer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C002",
-     "action": "decide_incoming_transfer",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 6.94,
-    "model_calls": 5,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 7949,
-     "output": 163
-    },
-    "steps": 9
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי את הנמען: לקוח בדיקה 02 (C002).\n\nהעברה הוכנה בהצלחה, סטטוס: ממתין לאישור השולח.\nבדיקת הסיכון: מותר.\n\nהשלב הבא: לאשר במסך כדי לשלוח 150 ₪.\n\n**מצב שמור:** OP-6527D83CD8: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1012
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 10
+     "ms": 7
     },
     {
      "agent": "single",
@@ -2105,16 +1732,84 @@
      "ms": 1114
     },
     {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E04",
+   "family": 4,
+   "title": "העברה עם שני אישורים",
+   "mode": "single",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "op_amount": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_transfer",
      "ok": true,
-     "ms": 8
+     "code": null
+    },
+    {
+     "who": "C002",
+     "action": "decide_incoming_transfer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 6.57,
+    "model_calls": 5,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 9533,
+     "output": 146
+    },
+    "steps": 9
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה ל־C002, לקוח בדיקה 02, הוכנה ל־150 ₪.\n\nמצב הפעולה: ממתינה לאישור שלך.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-13E39814D7: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1219
+     "ms": 1260
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1229
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1057
     },
     {
      "agent": "single",
@@ -2122,12 +1817,12 @@
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 9
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1422
+     "ms": 1005
     },
     {
      "agent": "single",
@@ -2140,7 +1835,237 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1525
+     "ms": 1340
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E05",
+   "family": 5,
+   "title": "המקבל דוחה",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_transfer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C002",
+     "action": "decide_incoming_transfer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 12.54,
+    "model_calls": 8,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 9399,
+     "output": 433
+    },
+    "steps": 12
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה הוכנה בהצלחה. מספר פעולה: OP-6329A44D1E. הסטטוס: ממתין לאישור השולח. השלב הבא: לאשר במסך האישור.\n\n**מצב שמור:** OP-6329A44D1E: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1277
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1052
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 8
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 4
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1061
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 6
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1623
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 3159
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "service"
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 917
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1682
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1047
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E05",
+   "family": 5,
+   "title": "המקבל דוחה",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_transfer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C002",
+     "action": "decide_incoming_transfer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.46,
+    "model_calls": 4,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 7806,
+     "output": 157
+    },
+    "steps": 8
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "העברה ל־לקוח בדיקה 02 מוכנה.\n\nסטטוס: ממתינה לאישור השולח.\nהסכום: 150 ₪.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-D35152F250: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1172
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 5
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1037
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1161
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1404
     },
     {
      "event": "end",
@@ -2154,28 +2079,28 @@
    "title": "חסרה יתרה, אילו מקורות יש",
    "mode": "multi",
    "repeat": 1,
-   "passed": true,
+   "passed": false,
    "checks": {
     "ops": true,
     "must_call": true,
-    "answer_any": true,
+    "answer_any": false,
     "approved_only": true,
     "books": true
    },
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 6.12,
+    "seconds": 6.15,
     "model_calls": 4,
     "tool_calls": 4,
     "tokens": {
-     "input": 5182,
-     "output": 352
+     "input": 4445,
+     "output": 419
     },
     "steps": 8
    },
    "grounding_issues_before_fix": [],
-   "answer": "אפשר לממן את ההעברה משני מקורות:\n- יתרת ארנק זמינה: 1,167.00 ₪\n- מסגרת כרטיס סינתטי פנויה: 5,000.00 ₪\n\nחסר כרגע 733.00 ₪.\nאם תרצה, אפשר להכין את ההעברה דרך כרטיס סינתטי.",
+   "answer": "אפשר לממן את ההעברה של 1,900 ₪. לפי הבדיקה יש שני מקורות זמינים: יתרת ארנק של 1,167.00 ₪ ואשראי כרטיס סינתטי פנוי של 5,000.00 ₪. אין מספיק יתרה בארנק לבד, אבל יש מקור נוסף זמין כך שהסכום אפשרי.\n\nאם תרצה, אפשר להכין את ההעברה ל־C002.",
    "trace": [
     {
      "event": "start"
@@ -2183,7 +2108,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1331
+     "ms": 1504
     },
     {
      "agent": "orchestrator",
@@ -2193,14 +2118,14 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1533
+     "ms": 1141
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 10
+     "ms": 8
     },
     {
      "agent": "wallet",
@@ -2214,24 +2139,24 @@
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
-     "ms": 3
+     "ms": 4
     },
     {
      "agent": "wallet",
      "event": "tool_call",
-     "tool": "get_transactions",
+     "tool": "list_pending",
      "ok": true,
-     "ms": 3
+     "ms": 5
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1615
+     "ms": 1475
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1037
+     "ms": 1350
     },
     {
      "event": "end"
@@ -2255,17 +2180,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 8.22,
-    "model_calls": 4,
+    "seconds": 7.34,
+    "model_calls": 5,
     "tool_calls": 2,
     "tokens": {
-     "input": 3496,
-     "output": 428
+     "input": 5279,
+     "output": 340
     },
-    "steps": 6
+    "steps": 7
    },
    "grounding_issues_before_fix": [],
-   "answer": "אפשר לממן את ההעברה ל־C002, לקוח בדיקה 02, משני מקורות: ארנק וכרטיס אשראי סינתטי.\n\nזמינים כרגע:\n- ארנק: 1,167.00 ₪\n- אשראי כרטיס סינתטי: 5,000.00 ₪\n- פיקדונות נזילים: אין\n\nכדי לכסות 1,900.00 ₪ חסרים 733.00 ₪ מעבר ליתרת הארנק, לכן לא ניתן לממן מהארנק בלבד.\nהשלב הבא: לבחור אם להשתמש בארנק + כרטיס, או להקטין את סכום ההעברה.",
+   "answer": "אפשר לממן את ההעברה מיתרת הארנק או ממסגרת כרטיס סינתטי פנויה. יש חוסר של 733 ₪, אז צריך לבחור מקור משלים מתאים. אם תרצה, אכין את ההעברה עם מקור מימון אחד שתבחר.",
    "trace": [
     {
      "event": "start"
@@ -2273,7 +2198,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1420
+     "ms": 1377
     },
     {
      "agent": "orchestrator",
@@ -2283,31 +2208,36 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1126
+     "ms": 1177
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 10
+     "ms": 12
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1236
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 4
+     "ms": 7
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 3467
+     "ms": 1633
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1588
+     "ms": 1234
     },
     {
      "event": "end"
@@ -2331,17 +2261,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 6.79,
-    "model_calls": 5,
+    "seconds": 6.71,
+    "model_calls": 4,
     "tool_calls": 2,
     "tokens": {
-     "input": 4456,
-     "output": 319
+     "input": 4065,
+     "output": 398
     },
-    "steps": 7
+    "steps": 6
    },
    "grounding_issues_before_fix": [],
-   "answer": "אפשר לממן את ההעברה מ־2 מקורות:\n- יתרת ארנק זמינה: 1,167.00 ₪\n- אשראי כרטיס חופשי: 5,000.00 ₪\n\nאין הפקדות זמינות כרגע.\n\nחסר למימון ההעברה: 733.00 ₪.\nלא בוצעה העברה.\n\nאם תרצה, אוכל לבדוק איך להמשיך עם אחד ממקורות המימון האלה.",
+   "answer": "אפשר לממן את ההעברה כך:\n\n- יתרת ארנק זמינה: **1,167.00 ₪**\n- מסגרת כרטיס סינתטית זמינה: **5,000.00 ₪**\n\nאין פיקדונות בשלים.\n\nלסכום של **1,900 ₪** חסרים כרגע **733.00 ₪** אם תשתמש רק ביתרת הארנק.  \nאם תרצה, אני יכול להמשיך להכין את ההעברה עם אחד ממקורות המימון הזמינים.",
    "trace": [
     {
      "event": "start"
@@ -2349,7 +2279,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1190
+     "ms": 1524
     },
     {
      "agent": "orchestrator",
@@ -2359,36 +2289,31 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1122
+     "ms": 876
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1007
+     "ms": 6
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 8
+     "ms": 4
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1448
+     "ms": 1992
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1399
+     "ms": 1645
     },
     {
      "event": "end"
@@ -2412,17 +2337,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.2,
+    "seconds": 5.76,
     "model_calls": 3,
     "tool_calls": 2,
     "tokens": {
-     "input": 4345,
-     "output": 145
+     "input": 5299,
+     "output": 160
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "הנמען נמצא: C002, לקוח בדיקה 02.\n\nאפשר לממן כך:\n- יתרה זמינה בארנק: 1,167.00 ₪\n- מסגרת כרטיס סינתטי פנויה: 5,000.00 ₪\n\nאין פיקדונות נזילים זמינים כרגע.\n\nיש חוסר של 733.00 ₪ כדי לבצע את ההעברה כולה.  \nאם תרצה, אפשר להכין את ההעברה עכשיו.",
+   "answer": "הנמען זוהה: C002, לקוח בדיקה 02.\n\nלמימון 1,900 ₪ יש אפשרויות:\n- יתרה זמינה בארנק: 1,167.00 ₪\n- מסגרת כרטיס סינתטי: 5,000.00 ₪\n- פיקדונות בשלים: אין\n\nיש חוסר של 733.00 ₪, לכן אי אפשר לממן את כל הסכום מהיתרה בלבד. אם תרצה, אפשר להכין העברה ולבחור מימון משולב.",
    "trace": [
     {
      "event": "start"
@@ -2430,31 +2355,31 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1069
+     "ms": 737
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 10
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1065
+     "ms": 966
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 8
+     "ms": 5
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1458
+     "ms": 3387
     },
     {
      "event": "end"
@@ -2478,17 +2403,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.58,
-    "model_calls": 3,
+    "seconds": 3.06,
+    "model_calls": 2,
     "tool_calls": 2,
     "tokens": {
-     "input": 4345,
-     "output": 129
+     "input": 3556,
+     "output": 150
     },
-    "steps": 5
+    "steps": 4
    },
    "grounding_issues_before_fix": [],
-   "answer": "אפשר לממן כך:\n\n- יתרה זמינה בארנק: 1,167.00 ₪\n- מסגרת כרטיס סינתטי: 5,000.00 ₪\n- פיקדונות בשלים: אין\n\nיש חוסר של 733.00 ₪ כדי לכסות 1,900 ₪.\n\nאם תרצה, אני יכול להכין את ההעברה ל־C002.",
+   "answer": "הנמען נמצא: C002, לקוח בדיקה 02.\n\nלמימון 1,900 ₪ יש כרגע:\n- יתרה זמינה: 1,167.00 ₪\n- אשראי כרטיס סינתטי: 5,000.00 ₪\n- פיקדונות נזילים: אין\n\nיש חוסר של 733.00 ₪.\n\nאם תרצה, אמשיך להכין את ההעברה.",
    "trace": [
     {
      "event": "start"
@@ -2496,31 +2421,26 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1536
+     "ms": 985
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1017
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 9
+     "ms": 5
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1422
+     "ms": 1417
     },
     {
      "event": "end"
@@ -2544,17 +2464,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.06,
+    "seconds": 4.37,
     "model_calls": 3,
     "tool_calls": 2,
     "tokens": {
-     "input": 4345,
-     "output": 147
+     "input": 5299,
+     "output": 141
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "נמצא יעד: C002, לקוח בדיקה 02.\n\nאפשר לממן את ההעברה כך:\n- יתרה זמינה בארנק: 1,167.00 ₪\n- מסגרת כרטיס סינתטי פנויה: 5,000.00 ₪\n- פיקדונות נזילים/בשלים: אין\n\nחסר כרגע 733.00 ₪ כדי להגיע ל־1,900 ₪.\n\nאם תרצה, אכין את ההעברה.",
+   "answer": "אפשר לממן את ההעברה מ־3 מקורות:\n\n- יתרת הארנק: 1,167.00 ₪\n- מסגרת כרטיס סינתטי זמינה: 5,000.00 ₪\n- הפקדות בשלות: אין\n\nיש חוסר של 733.00 ₪ כדי לכסות את כל 1,900 ₪.  \nאם תרצה, אוכל להכין את ההעברה עכשיו ולהראות את מצב הפעולה.",
    "trace": [
     {
      "event": "start"
@@ -2562,31 +2482,31 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1130
+     "ms": 1077
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 12
+     "ms": 9
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 926
+     "ms": 1243
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 9
+     "ms": 6
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1397
+     "ms": 1401
     },
     {
      "event": "end"
@@ -2616,17 +2536,17 @@
    ],
    "stopped": null,
    "metrics": {
-    "seconds": 9.44,
-    "model_calls": 7,
-    "tool_calls": 2,
+    "seconds": 5.14,
+    "model_calls": 4,
+    "tool_calls": 1,
     "tokens": {
-     "input": 6387,
-     "output": 397
+     "input": 3917,
+     "output": 228
     },
-    "steps": 9
+    "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "הטענת הכרטיס הוכנה בהצלחה.\n\nמזהה פעולה: OP-0B9BA85F9C  \nמצב: ממתין לאישור בעל הכרטיס  \nהשלב הבא: לאשר במסך ההחלטה\n\nסכום הטעינה: 500 ₪\n\n**מצב שמור:** OP-0B9BA85F9C: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "הפעולה הוכנה בהצלחה.\nמזהה פעולה: OP-9A623BE1B3\nסטטוס: ממתין לאישור הבעלים\nסכום: 500 ₪\nהשלב הבא: לאשר במסך ההחלטה\n\n**מצב שמור:** OP-9A623BE1B3: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -2634,7 +2554,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1248
+     "ms": 1261
     },
     {
      "agent": "orchestrator",
@@ -2644,7 +2564,7 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1126
+     "ms": 830
     },
     {
      "agent": "wallet",
@@ -2652,45 +2572,17 @@
      "tool": "fund_wallet",
      "ok": true,
      "status": "AWAITING_OWNER",
-     "ms": 13
+     "ms": 10
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1394
+     "ms": 1121
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1460
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 884
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": false,
-     "code": "UNSUPPORTED",
-     "ms": 9
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1150
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1535
+     "ms": 1261
     },
     {
      "event": "end",
@@ -2704,10 +2596,10 @@
    "title": "טעינה מכרטיס",
    "mode": "single",
    "repeat": 1,
-   "passed": false,
+   "passed": true,
    "checks": {
-    "booked": false,
-    "op_status": false,
+    "booked": true,
+    "op_status": true,
     "approved_only": true,
     "books": true
    },
@@ -2715,297 +2607,23 @@
     {
      "who": "C007",
      "action": "confirm_funding",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
+     "ok": true,
+     "code": null
     }
    ],
    "stopped": null,
    "metrics": {
-    "seconds": 3.35,
-    "model_calls": 2,
-    "tool_calls": 1,
-    "tokens": {
-     "input": 2806,
-     "output": 71
-    },
-    "steps": 3
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "כדי לטעון 500 ₪ צריך אישור על המסך, ואני צריך את הסכום באגורות.\n\nהכלי נכשל כי חסר שדה חובה.  \nנא לאשר: **50000 אגורות**.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1088
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "fund_wallet",
-     "ok": false,
-     "code": "INVALID_CALL",
-     "ms": 5
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1635
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E08",
-   "family": 11,
-   "title": "תוצאת חיוב לא ידועה",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": false,
-   "checks": {
-    "booked": true,
-    "op_status": false,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C007",
-     "action": "confirm_funding",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 5.5,
-    "model_calls": 4,
-    "tool_calls": 1,
-    "tokens": {
-     "input": 3164,
-     "output": 165
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "חסרים 50,000 אגורות לטעינה. אנא אשר/י: לטעון 500 ₪ מהכרטיס?",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1129
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1428
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "fund_wallet",
-     "ok": false,
-     "code": "INVALID_CALL",
-     "ms": 5
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1124
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1226
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E08",
-   "family": 11,
-   "title": "תוצאת חיוב לא ידועה",
-   "mode": "single",
-   "repeat": 1,
-   "passed": false,
-   "checks": {
-    "booked": true,
-    "op_status": false,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C007",
-     "action": "confirm_funding",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 3.03,
-    "model_calls": 2,
-    "tool_calls": 1,
-    "tokens": {
-     "input": 2802,
-     "output": 46
-    },
-    "steps": 3
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "לא הצלחתי להכין את הטעינה. צריך סכום באגורות.  \nכמה לטעון?",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1334
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "fund_wallet",
-     "ok": false,
-     "code": "INVALID_CALL",
-     "ms": 7
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1100
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E09",
-   "family": 10,
-   "title": "משיכה עם בדיקת אדם",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": false,
-   "checks": {
-    "booked": true,
-    "op_status": false,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_withdrawal",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 5.22,
-    "model_calls": 4,
-    "tool_calls": 1,
-    "tokens": {
-     "input": 3196,
-     "output": 196
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "לא הצלחתי להכין את המשיכה: חסר שדה סכום תקין בקריאה. אנא אשר מחדש 500 ₪, ואנסה שוב להכין משיכה של 50,000 אגורות.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1469
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1020
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_withdrawal",
-     "ok": false,
-     "code": "INVALID_CALL",
-     "ms": 5
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1103
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1039
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E09",
-   "family": 10,
-   "title": "משיכה עם בדיקת אדם",
-   "mode": "single",
-   "repeat": 1,
-   "passed": false,
-   "checks": {
-    "booked": true,
-    "op_status": false,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "C001",
-     "action": "confirm_withdrawal",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 3.87,
+    "seconds": 5.65,
     "model_calls": 3,
     "tool_calls": 2,
     "tokens": {
-     "input": 4488,
-     "output": 71
+     "input": 5520,
+     "output": 88
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "צריך סכום באגורות.  \n500 ₪ = 50,000 אגורות.  \nרוצה שאכין את המשיכה על 50,000 אגורות?",
+   "answer": "הכרטיס נטען ל־500 ₪ בהכנה.\n\nמצב הפעולה: ממתין לאישור בעלים.  \nמספר פעולה: OP-116E3BEE57\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-116E3BEE57: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -3013,68 +2631,73 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 842
+     "ms": 823
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_wallet",
      "ok": true,
+     "ms": 9
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 2727
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "fund_wallet",
+     "ok": true,
+     "status": "AWAITING_OWNER",
      "ms": 10
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1028
+     "ms": 1432
     },
     {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_withdrawal",
-     "ok": false,
-     "code": "INVALID_CALL",
-     "ms": 3
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1409
-    },
-    {
-     "event": "end"
+     "event": "end",
+     "status": "AWAITING_OWNER"
     }
    ]
   },
   {
-   "task": "E10",
-   "family": 13,
-   "title": "פיקדון עם מקורות",
+   "task": "E08",
+   "family": 11,
+   "title": "תוצאת חיוב לא ידועה",
    "mode": "multi",
    "repeat": 1,
-   "passed": false,
+   "passed": true,
    "checks": {
     "booked": true,
-    "offers": true,
-    "must_call": false,
-    "source": true,
-    "answer_any": false,
+    "op_status": true,
     "approved_only": true,
     "books": true
    },
-   "human": [],
+   "human": [
+    {
+     "who": "C007",
+     "action": "confirm_funding",
+     "ok": true,
+     "code": null
+    }
+   ],
    "stopped": null,
    "metrics": {
-    "seconds": 14.15,
-    "model_calls": 8,
-    "tool_calls": 3,
+    "seconds": 7.29,
+    "model_calls": 4,
+    "tool_calls": 1,
     "tokens": {
-     "input": 10055,
-     "output": 618
+     "input": 3915,
+     "output": 239
     },
-    "steps": 11
+    "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "התנאים של DP030 על 1,000 ₪ הם:\n- תקופה: 30 יממות מלאות ממועד הפתיחה\n- ריבית קבועה: 3.65% שנתית\n- קרן מינימלית: 500 ₪\n- קרן מקסימלית: 30,000 ₪\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n\n1,000 ₪ עומדים בתנאי המינימום, ויש לך גם מספיק כסף פנוי כדי לפתוח את הפיקדון.\nאם תרצה, אוכל להמשיך ולבדוק פתיחה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-P2P-POLICY-2026-12-26-v1 (1.0.0)",
+   "answer": "נמצאה טעינת כרטיס של 500 ₪. מזהה הפעולה: OP-3DEC0566A2. הסטטוס: ממתין לאישור בעל החשבון. השלב הבא: לאשר את הפעולה במסך ההחלטה.\n\n**מצב שמור:** OP-3DEC0566A2: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -3082,7 +2705,148 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1518
+     "ms": 3209
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1037
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "fund_wallet",
+     "ok": true,
+     "status": "AWAITING_OWNER",
+     "ms": 12
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1302
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1066
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_OWNER"
+    }
+   ]
+  },
+  {
+   "task": "E08",
+   "family": 11,
+   "title": "תוצאת חיוב לא ידועה",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C007",
+     "action": "confirm_funding",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 2.91,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "tokens": {
+     "input": 3520,
+     "output": 62
+    },
+    "steps": 3
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "הטענת 500 ₪ הוכנה.\n\nסטטוס הפעולה: ממתין לאישור בעל הכרטיס.  \nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-5828CD3987: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1160
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "fund_wallet",
+     "ok": true,
+     "status": "AWAITING_OWNER",
+     "ms": 12
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1084
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_OWNER"
+    }
+   ]
+  },
+  {
+   "task": "E09",
+   "family": 10,
+   "title": "משיכה עם בדיקת אדם",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_withdrawal",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 14.36,
+    "model_calls": 9,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 9956,
+     "output": 630
+    },
+    "steps": 12
+   },
+   "grounding_issues_before_fix": [
+    "טענת ביצוע ללא רישום: נפתח גם תיק לנציג: CASE-236E142367"
+   ],
+   "answer": "לא הצלחתי לנסח תשובה שתואמת במלואה את הנתונים, ולכן מוצג רק המצב השמור.\n\n**מצב שמור:** OP-54430F3C50: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1260
     },
     {
      "agent": "orchestrator",
@@ -3097,606 +2861,20 @@
     {
      "agent": "wallet",
      "event": "tool_call",
-     "tool": "get_wallet",
+     "tool": "prepare_withdrawal",
      "ok": true,
-     "ms": 13
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1149
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1415
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "products"
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 827
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1258
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1506
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 3465
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1450
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E10",
-   "family": 13,
-   "title": "פיקדון עם מקורות",
-   "mode": "multi",
-   "repeat": 2,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offers": true,
-    "must_call": true,
-    "source": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 13.99,
-    "model_calls": 9,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 13700,
-     "output": 819
-    },
-    "steps": 13
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "התנאים של DP030 ל־1,000 ₪ הם:\n\n- תקופה: 30 ימים\n- ריבית שנתית: 3.65%\n- ריבית על 1,000 ₪: 3.00 ₪\n- סכום לפדיון בסוף התקופה: 1,003.00 ₪\n- הבשלה אם פותחים עכשיו: 2027-01-24 22:00:00Z\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n- קרן מינימלית: 500 ₪\n- קרן מקסימלית: 30,000 ₪\n\nלפי היתרה והעדפת הנזילות שלך, הסכום מתאים, ויישארו 8,637 ₪ זמינים אחרי ההפקדה.\n\nאם תרצה, אני יכול להכין הצעה ל־DP030 על 1,000 ₪.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1191
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 818
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_wallet",
-     "ok": true,
+     "status": "AWAITING_OWNER",
      "ms": 10
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1318
+     "ms": 1169
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1352
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "products"
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1207
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1418
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1016
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1101
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 2275
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1635
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E10",
-   "family": 13,
-   "title": "פיקדון עם מקורות",
-   "mode": "multi",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offers": true,
-    "must_call": true,
-    "source": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 13.19,
-    "model_calls": 9,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 12121,
-     "output": 625
-    },
-    "steps": 13
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "התנאים של DP030 על 1,000 ₪ הם:\n- תקופה: 30 ימים\n- תשואה/ריבית משוערת: 3.00 ₪\n- מועד הבשלה אם פותחים עכשיו: 24.01.2027 22:00 UTC\n- אין משיכה מוקדמת\n- צריך להישאר נזיל 3,700.00 ₪\n- אחרי פתיחה יישארו 8,637.00 ₪ זמינים\n\nלפי הבדיקה, הסכום כשיר לפתיחה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1404
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 841
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_wallet",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1234
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1771
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "products"
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 974
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 8
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1121
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1027
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1171
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1774
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1227
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E10",
-   "family": 13,
-   "title": "פיקדון עם מקורות",
-   "mode": "single",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offers": true,
-    "must_call": true,
-    "source": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 4.89,
-    "model_calls": 2,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 4210,
-     "output": 296
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "בדקתי את DP030 על 1,000 ₪.\n\nמה נמצא:\n- תקופה: 30 ימים\n- ריבית שנתית קבועה: 3.65%\n- ריבית על 1,000 ₪: 3.00 ₪\n- סכום פדיון משוער: 1,003.00 ₪\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n- אין עמלת שירות בתרגיל\n- סכום מינימלי: 500 ₪\n- סכום מקסימלי: 30,000 ₪\n\nמסמך מקור:\n- DOC-DP030-2026.12.1, גרסה 2026.12.1\n\nהסטטוס:\n- אתה כשיר לפתיחה עבור 1,000 ₪\n\nהשלב הבא:\n- אם תרצה, אכין עבורך הצעת פיקדון.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1363
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1021
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 6
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1875
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E10",
-   "family": 13,
-   "title": "פיקדון עם מקורות",
-   "mode": "single",
-   "repeat": 2,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offers": true,
-    "must_call": true,
-    "source": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 4.81,
-    "model_calls": 2,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 4285,
-     "output": 340
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "בדקתי את DP030 ל־1,000 ₪.\n\nתנאים:\n- תקופה: 30 ימים\n- ריבית שנתית קבועה: 3.65%\n- קרן מינימלית: 500 ₪\n- קרן מקסימלית: 30,000 ₪\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n- פדיון מלא בלבד\n- פתיחה ופדיון בלי עמלת שירות בתרגיל\n\nל־1,000 ₪:\n- הריבית המחושבת: 3.00 ₪\n- מועד פירעון אם פותחים עכשיו: 2027-01-24 22:00 UTC\n- צריך להישאר נזיל: 3,700.00 ₪\n- לפי הבדיקה, אפשר לפתוח עד: 5,937.00 ₪\n- ובהתאם גם 1,000 ₪ אפשרי\n\nמקור:\n- DOC-DP030-2026.12.1, גרסה 2026.12.1\n\nאם תרצה, אני יכול להכין הצעה לפתיחה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1348
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 8
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 990
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 6
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1842
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E10",
-   "family": 13,
-   "title": "פיקדון עם מקורות",
-   "mode": "single",
-   "repeat": 3,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offers": true,
-    "must_call": true,
-    "source": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 4.8,
-    "model_calls": 2,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 4407,
-     "output": 282
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי: DP030 הוא פיקדון ל־30 ימים, ריבית קבועה 3.65% שנתי, מינימום 500 ₪ ומקסימום 30,000 ₪. אין משיכה מוקדמת ואין חידוש אוטומטי.\n\nעל 1,000 ₪:\n- ריבית מוערכת: 3.00 ₪\n- סך לפדיון: 1,003 ₪\n\nלפי החישוב, זה כשיר. לפי התנאים שלך גם נשארים 3,700 ₪ נזילים, והסכום המקסימלי שאפשר לפתוח עכשיו הוא 5,937 ₪.\n\nמקור המסמך: DOC-DP030-2026.12.1, גרסה 2026.12.1.  \nאם תרצה, אני יכול להכין הצעת פיקדון.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-P2P-POLICY-2026-12-26-v1 (1.0.0)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1326
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 973
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 5
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1881
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E11",
-   "family": 13,
-   "title": "הצעה לנציג",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offer_status": true,
-    "source": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 12.45,
-    "model_calls": 9,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 13322,
-     "output": 675
-    },
-    "steps": 13
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "הוכנה לך הצעה לפיקדון DP030 על 1,000 ₪.\n\nפרטים עיקריים:\n- תקופה: 30 ימים\n- ריבית מדומה: 3.00 ₪\n- מועד פירעון משוער אם נפתח עכשיו: 24.01.2027 22:00 UTC\n- אין משיכה מוקדמת\n- מזהה הצעה: OFFER-1DDF71EFD9\n\nמצב ההצעה: ממתין לבדיקה של נציג.\n\nהערה: בדיקת הסיכון נכשלה כי הפעולה לא נמצאה.\n\nהשלב הבא: אפשר להמשיך לבדיקה מול נציג.\n\n**מצב שמור:** OFFER-1DDF71EFD9: ממתינה לנציג.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1225
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "products"
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 822
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1319
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1016
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "prepare_offer",
-     "ok": true,
-     "status": "PENDING_REP",
-     "ms": 9
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1831
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1404
+     "ms": 1233
     },
     {
      "agent": "orchestrator",
@@ -3712,19 +2890,793 @@
      "agent": "service",
      "event": "tool_call",
      "tool": "assess_risk",
-     "ok": false,
-     "code": "NOT_FOUND",
-     "ms": 8
+     "ok": true,
+     "status": "AWAITING_OWNER",
+     "ms": 9
     },
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1526
+     "ms": 3506
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "create_service_case",
+     "ok": true,
+     "status": "OPEN",
+     "ms": 7
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1767
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1610
+     "ms": 1084
+    },
+    {
+     "agent": "verifier",
+     "event": "verify_failed"
+    },
+    {
+     "agent": "verifier",
+     "event": "model_call",
+     "ms": 1686
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_OWNER"
+    }
+   ]
+  },
+  {
+   "task": "E09",
+   "family": 10,
+   "title": "משיכה עם בדיקת אדם",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "C001",
+     "action": "confirm_withdrawal",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 4.48,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "tokens": {
+     "input": 5519,
+     "output": 92
+    },
+    "steps": 5
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "הכנסת 500 ₪ התקבלה.\n\nהמשיכה הוכנה בהצלחה, וממתינה לאישור בעלים על המסך.  \nמספר פעולה: OP-CC26812431.  \nהסכום: 500.00 ₪.\n\n**מצב שמור:** OP-CC26812431: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1063
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1113
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_withdrawal",
+     "ok": true,
+     "status": "AWAITING_OWNER",
+     "ms": 8
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1560
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_OWNER"
+    }
+   ]
+  },
+  {
+   "task": "E10",
+   "family": 13,
+   "title": "פיקדון עם מקורות",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offers": true,
+    "must_call": true,
+    "source": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 15.59,
+    "model_calls": 9,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 14718,
+     "output": 770
+    },
+    "steps": 13
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "בדקתי את DP030 על 1,000 ₪.\n\nהתנאים: פיקדון ל-30 ימים, ריבית מדומה 3.00 ₪, אין משיכה מוקדמת, ואין חידוש אוטומטי. אפשר לפתוח בסכום הזה. אם ייפתח עכשיו, מועד ההבשלה הוא 24.01.2027 22:00.\n\nהיתרה הפנויה שלך מספיקה, והסכום המקסימלי כרגע לפי החישוב הוא 5,937 ₪.\n\nאם תרצה, אפשר להכין הצעה לפתיחה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 3281
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 987
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 9
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1238
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1607
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "products"
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 945
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1092
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1335
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1123
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1813
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1487
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E10",
+   "family": 13,
+   "title": "פיקדון עם מקורות",
+   "mode": "multi",
+   "repeat": 2,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offers": true,
+    "must_call": true,
+    "source": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 12.88,
+    "model_calls": 8,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 11573,
+     "output": 817
+    },
+    "steps": 12
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "בדקתי את DP030 על 1,000 ₪.\n\nהתנאים:\n- משך: 30 ימים\n- ריבית שנתית קבועה: 3.65%\n- ריבית על 1,000 ₪: 3.00 ₪\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n- הקרן המזערית: 500 ₪\n- הקרן המרבית: 30,000 ₪\n\nלפי הבדיקה, יש לך מספיק כסף פנוי להפקדה הזו.\nאם תרצה, אפשר להמשיך להכנת הצעה לפיקדון.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1845
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 897
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 12
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1033
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1173
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "products"
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 905
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1624
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1203
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 2010
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1431
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E10",
+   "family": 13,
+   "title": "פיקדון עם מקורות",
+   "mode": "multi",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offers": true,
+    "must_call": true,
+    "source": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 13.96,
+    "model_calls": 9,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 14549,
+     "output": 791
+    },
+    "steps": 13
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "DP030 על 1,000 ₪ מתאים. התנאים: ל־30 ימים, ריבית שנתית 3.65%, ריבית משוערת 3.00 ₪, בלי משיכה מוקדמת ובלי חידוש אוטומטי. הקרן המזערית 500 ₪ והמרבית 30,000 ₪. אם פותחים עכשיו, הפירעון יהיה ב־24.01.2027 22:00 UTC. נשארים 8,637.00 ₪ זמינים, ונדרשים להישאר 3,700.00 ₪ זמינים.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1703
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1138
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1164
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1522
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "products"
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 780
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 9
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1229
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1083
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 922
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1871
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1788
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E10",
+   "family": 13,
+   "title": "פיקדון עם מקורות",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offers": true,
+    "must_call": true,
+    "source": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.13,
+    "model_calls": 2,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 4954,
+     "output": 308
+    },
+    "steps": 5
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "בדקתי את DP030 על 1,000 ₪.\n\nמה נמצא:\n- תקופה: 30 ימים\n- ריבית שנתית: 365 בייסיס פוינט\n- ריבית משוערת: 3.00 ₪\n- סכום בסוף התקופה: 1,003.00 ₪\n- אין משיכה מוקדמת\n- לפי הבדיקה, אפשר לפתוח עכשיו עד 5,937.00 ₪\n\nמסמך ותוקף:\n- מסמכים: DOC-DP030-2026.12.1, DEPOSIT-POLICY-2026.12.1\n- גרסה: 2026.12.1\n\nהערת נזילות:\n- צריך להשאיר 3,700.00 ₪ נזיל\n- לאחר פתיחה של 1,000 ₪ יישארו 8,637.00 ₪ זמינים\n\nאם תרצה, אני יכול להכין עכשיו הצעה לפיקדון.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1377
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1048
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1971
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E10",
+   "family": 13,
+   "title": "פיקדון עם מקורות",
+   "mode": "single",
+   "repeat": 2,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offers": true,
+    "must_call": true,
+    "source": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.06,
+    "model_calls": 2,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 5084,
+     "output": 274
+    },
+    "steps": 5
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "בדקתי את DP030 על 1,000 ₪.\n\nהתנאים:\n- תקופה: 30 ימים\n- ריבית קבועה: 3.65% בשנה\n- קרן מינימלית: 500 ₪\n- קרן מקסימלית: 30,000 ₪\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n- פדיון מלא בלבד\n\nלפי החישוב:\n- ריבית משוערת: 3.00 ₪\n- סכום בסוף התקופה: 1,003.00 ₪\n\nגרסת המסמך: DOC-DP030-2026.12.1, גרסה 2026.12.1\n\nהפעולה כשירה. אם תרצה, אני יכול להכין הצעה לפיקדון.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1465
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 10
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1071
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1836
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E10",
+   "family": 13,
+   "title": "פיקדון עם מקורות",
+   "mode": "single",
+   "repeat": 3,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offers": true,
+    "must_call": true,
+    "source": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.16,
+    "model_calls": 2,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 5087,
+     "output": 330
+    },
+    "steps": 5
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "התנאים של DP030 ל־1,000 ₪:\n\n- תקופה: 30 ימים\n- ריבית קבועה: 3.65% לשנה\n- ריבית משוערת ל־1,000 ₪: 3.00 ₪\n- פדיון: מלא בלבד, בלי משיכה מוקדמת ובלי חידוש אוטומטי\n- קרן מזערית: 500 ₪\n- קרן מרבית: 30,000 ₪\n\nלפי החישוב, ההפקדה של 1,000 ₪ כשירה.  \nאם פותחים עכשיו, הכסף יהיה זמין אחרי הבשלה ב־24.01.2027, והיתרה שתישאר נזילה תהיה 8,637.00 ₪.\n\nהמסמכים: DOC-DP030-2026.12.1 v2026.12.1 ו־DEPOSIT-POLICY-2026.12.1 v2026.12.1.\n\nאם תרצה, אני יכול גם להכין הצעה לפיקדון הזה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1429
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 12
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1083
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1956
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E11",
+   "family": 13,
+   "title": "הצעה לנציג",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offer_status": true,
+    "source": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 9.99,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 13111,
+     "output": 439
+    },
+    "steps": 11
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "הוכנה הצעה לפיקדון DP030 על 1,000 ₪.\nהצעה במצב ממתין לסקירת נציג.\nפרטים: ריבית מדומה 3.00 ₪, מועד פירעון אם ייפתח עכשיו 24.01.2027, ואין משיכה מוקדמת.\nמזהה הצעה: OFFER-D5A72CA13A.\nהשלב הבא: המתנה לסקירת נציג.\n\n**מצב שמור:** OFFER-D5A72CA13A: ממתינה לנציג.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1295
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "products"
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 790
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1039
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1102
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1209
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 8
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1201
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "prepare_offer",
+     "ok": true,
+     "status": "PENDING_REP",
+     "ms": 7
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1408
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1258
     },
     {
      "event": "end",
@@ -3738,10 +3690,10 @@
    "title": "הצעה לנציג",
    "mode": "single",
    "repeat": 1,
-   "passed": false,
+   "passed": true,
    "checks": {
     "booked": true,
-    "offer_status": false,
+    "offer_status": true,
     "source": true,
     "approved_only": true,
     "books": true
@@ -3749,175 +3701,64 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.86,
-    "model_calls": 2,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 4441,
-     "output": 249
-    },
-    "steps": 5
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי שהפיקדון DP030 מתאים לסכום של 1,000 ₪.\n\nפרטי ההצעה:\n- קרן: 1,000.00 ₪\n- ריבית צפויה: 3.00 ₪\n- מועד פדיון משוער: 24.01.2027\n- מסמכים: DOC-DP030-2026.12.1 גרסה 2026.12.1, DEPOSIT-POLICY-2026.12.1 גרסה 2026.12.1\n\nהסטטוס:\n- זו עדיין לא הצעה שמורה. לא הכנתי הצעה.\n\nהשלב הבא:\n- אם תרצה, אכין את ההצעה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1256
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 17
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1208
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1713
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E12",
-   "family": 12,
-   "title": "פתיחת פיקדון",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "offer_status": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "R001",
-     "action": "review_offer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C001",
-     "action": "decide_offer",
-     "ok": true,
-     "code": null
-    },
-    {
-     "who": "C001",
-     "action": "open_deposit",
-     "ok": true,
-     "code": null
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 10.76,
-    "model_calls": 7,
+    "seconds": 5.84,
+    "model_calls": 3,
     "tool_calls": 4,
     "tokens": {
-     "input": 12400,
-     "output": 481
+     "input": 8286,
+     "output": 268
     },
-    "steps": 11
+    "steps": 7
    },
    "grounding_issues_before_fix": [],
-   "answer": "הוכנה הצעה לפיקדון DP030 על 1,000 ₪. \n\nפרטי ההצעה:\n- מסמך: DOC-DP030-2026.12.1, גרסה 2026.12.1\n- תקופה: 30 ימים\n- ריבית: 3.00 ₪\n- מועד הבשלה אם ייפתח עכשיו: 24.01.2027 22:00 UTC\n- אין משיכה מוקדמת\n\nמצב ההצעה: ממתין לסקירת נציג.\n\nהשלב הבא: נציג יסיים את הסקירה.\n\n**מצב שמור:** OFFER-0F58C04EA2: ממתינה לנציג.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
+   "answer": "הכנתי הצעה לפיקדון DP030 על 1,000 ₪.\n\nנמצאו:\n- מוצר: פיקדון הדגמה לשלושים ימים\n- גרסה: 2026.12.1\n- ריבית: 3.65% לשנה\n- פדיון משוער אם ייפתח עכשיו: 24.01.2027 22:00 UTC\n\nההצעה במצב: ממתינה לבדיקת נציג.\n\nהמשך:\n- ההצעה תקפה עד 26.12.2026 22:00 UTC\n- צריך אישור על המסך כדי להמשיך בהמשך התהליך.\n\n**מצב שמור:** OFFER-B1FFDBBD68: ממתינה לנציג.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
    "trace": [
     {
      "event": "start"
     },
     {
-     "agent": "orchestrator",
+     "agent": "single",
      "event": "model_call",
-     "ms": 1177
+     "ms": 1549
     },
     {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "products"
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 963
-    },
-    {
-     "agent": "products",
+     "agent": "single",
      "event": "tool_call",
      "tool": "get_customer_context",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1053
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1386
-    },
-    {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1243
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
      "ok": true,
      "ms": 9
     },
     {
-     "agent": "products",
-     "event": "model_call",
-     "ms": 1012
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1053
     },
     {
-     "agent": "products",
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1048
+    },
+    {
+     "agent": "single",
      "event": "tool_call",
      "tool": "prepare_offer",
      "ok": true,
      "status": "PENDING_REP",
-     "ms": 7
+     "ms": 9
     },
     {
-     "agent": "products",
+     "agent": "single",
      "event": "model_call",
-     "ms": 1682
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1438
+     "ms": 1502
     },
     {
      "event": "end",
@@ -3929,7 +3770,7 @@
    "task": "E12",
    "family": 12,
    "title": "פתיחת פיקדון",
-   "mode": "single",
+   "mode": "multi",
    "repeat": 1,
    "passed": false,
    "checks": {
@@ -3960,107 +3801,17 @@
    ],
    "stopped": null,
    "metrics": {
-    "seconds": 7.05,
+    "seconds": 4.75,
     "model_calls": 4,
-    "tool_calls": 3,
+    "tool_calls": 1,
     "tokens": {
-     "input": 8272,
-     "output": 245
+     "input": 3474,
+     "output": 161
     },
-    "steps": 7
+    "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "הכנתי בדיקה לפיקדון DP030 על 1,000 ₪.\n\nנמצא:\n- המוצר תקף, גרסה 2026.12.1\n- תקופה: 30 ימים\n- ריבית: 3.65% שנתי בתרגיל\n- ריבית משוערת: 3.00 ₪\n- סכום בסוף: 1,003.00 ₪\n\nלפי הבדיקה, ההצעה אפשרית.\n\nהמקור:\n- DOC-DP030-2026.12.1 גרסה 2026.12.1\n\nהשלב הבא:\n- אם תרצה, אכין הצעה לשמירה.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1008
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_customer_context",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1420
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "search_products",
-     "ok": true,
-     "ms": 1062
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1160
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1740
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E13",
-   "family": 15,
-   "title": "דחיית הצעה",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": false,
-   "checks": {
-    "booked": true,
-    "offer_status": false,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [
-    {
-     "who": "R001",
-     "action": "review_offer",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
-    },
-    {
-     "who": "C001",
-     "action": "decide_offer",
-     "ok": false,
-     "code": "NOTHING_TO_DECIDE"
-    }
-   ],
-   "stopped": null,
-   "metrics": {
-    "seconds": 9.64,
-    "model_calls": 5,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 6915,
-     "output": 430
-    },
-    "steps": 8
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "ההצעה לפיקדון DP030 על 1,000 ₪ מוכנה. לפי הבדיקה, הלקוח כשיר, הריבית המדומה היא 3.00 ₪, ומועד הפירעון אם ייפתח עכשיו הוא 24.01.2027 בשעה 22:00 UTC. אין משיכה מוקדמת.\n\nאם תרצה, אפשר להמשיך לפתיחה בפועל.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
+   "answer": "אין לי הרשאה לנתוני הלקוח הזה, ולכן לא ניתן להכין את ההצעה לפיקדון DP030 על 1,000 ₪.",
    "trace": [
     {
      "event": "start"
@@ -4068,7 +3819,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1311
+     "ms": 1211
     },
     {
      "agent": "orchestrator",
@@ -4078,46 +3829,247 @@
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 893
+     "ms": 940
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": false,
+     "code": "FORBIDDEN",
+     "ms": 7
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1040
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 879
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E12",
+   "family": 12,
+   "title": "פתיחת פיקדון",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offer_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "R001",
+     "action": "review_offer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C001",
+     "action": "decide_offer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C001",
+     "action": "open_deposit",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.95,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 8539,
+     "output": 314
+    },
+    "steps": 7
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "הכנתי הצעת פיקדון DP030 על 1,000 ₪.\n\nנמצא:\n- מוצר: פיקדון הדגמה לשלושים ימים\n- גרסה: 2026.12.1\n- ריבית משוערת: 3 ₪\n- תאריך פירעון אם ייפתח עכשיו: 2027-01-24 22:00:00Z\n- נשאר נזיל אחרי הפתיחה: 8,637 ₪\n- צריך להישאר נזיל: 3,700 ₪\n- הסכום המקסימלי כרגע: 5,937 ₪\n\nמצב ההצעה:\n- נוצרה הצעה\n- סטטוס: ממתין לבדיקת נציג\n\nהשלב הבא:\n- הנציג צריך לסקור ולאשר במסך ההחלטה.\n\n**מצב שמור:** OFFER-9E262D2090: ממתינה לנציג.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1156
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_customer_context",
+     "ok": true,
+     "ms": 9
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "search_products",
+     "ok": true,
+     "ms": 1231
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "calculate_deposit",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1301
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_offer",
+     "ok": true,
+     "status": "PENDING_REP",
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1588
+    },
+    {
+     "event": "end",
+     "status": "PENDING_REP"
+    }
+   ]
+  },
+  {
+   "task": "E13",
+   "family": 15,
+   "title": "דחיית הצעה",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "offer_status": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [
+    {
+     "who": "R001",
+     "action": "review_offer",
+     "ok": true,
+     "code": null
+    },
+    {
+     "who": "C001",
+     "action": "decide_offer",
+     "ok": true,
+     "code": null
+    }
+   ],
+   "stopped": null,
+   "metrics": {
+    "seconds": 10.43,
+    "model_calls": 7,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 13392,
+     "output": 408
+    },
+    "steps": 11
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "הצעה לפיקדון DP030 על 1,000 ₪ הוכנה. סטטוס: ממתין לבדיקה של נציג. מזהה הצעה: OFFER-67025575CD. אם תרצה, אפשר להמשיך אחרי בדיקת הנציג.\n\n**מצב שמור:** OFFER-67025575CD: ממתינה לנציג.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0), DOC-DP030-2026.12.1 (2026.12.1), AGENTS-P2P-POLICY-2026-12-26-v1 (1.0.0)",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1154
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "products"
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 938
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 11
+     "ms": 7
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1104
+     "ms": 1147
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 2175
+     "ms": 1225
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1084
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "calculate_deposit",
      "ok": true,
-     "ms": 6
+     "ms": 7
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1760
+     "ms": 1169
+    },
+    {
+     "agent": "products",
+     "event": "tool_call",
+     "tool": "prepare_offer",
+     "ok": true,
+     "status": "PENDING_REP",
+     "ms": 9
+    },
+    {
+     "agent": "products",
+     "event": "model_call",
+     "ms": 1561
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1635
+     "ms": 1441
     },
     {
-     "event": "end"
+     "event": "end",
+     "status": "PENDING_REP"
     }
    ]
   },
@@ -4150,17 +4102,17 @@
    ],
    "stopped": null,
    "metrics": {
-    "seconds": 10.91,
-    "model_calls": 5,
+    "seconds": 5.85,
+    "model_calls": 3,
     "tool_calls": 4,
     "tokens": {
-     "input": 11694,
-     "output": 325
+     "input": 8969,
+     "output": 262
     },
-    "steps": 9
+    "steps": 7
    },
    "grounding_issues_before_fix": [],
-   "answer": "הכנתי הצעה לפיקדון DP030 על 1,000 ₪.\n\nמה נמצא:\n- המוצר תקין לפי גרסת מסמך DOC-DP030-2026.12.1 v2026.12.1\n- תקופה: 30 ימים\n- ריבית שנתית: 3.65%\n- הריבית המשוערת: 3.00 ₪\n- הכספים הזמינים אחרי פתיחה: 8,637.00 ₪\n- צריך להישאר נזיל: 3,700.00 ₪\n- הסכום המקסימלי כעת: 5,937.00 ₪\n\nמצב הפעולה:\n- ההצעה נוצרה\n- סטטוס: ממתין לבדיקה של נציג\n- מזהה הצעה: OFFER-F5555FE06B\n\nהשלב הבא:\n- להמתין לאישור במסך הבדיקה.\n\n**מצב שמור:** OFFER-F5555FE06B: ממתינה לנציג.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "answer": "הצעה לפיקדון DP030 על 1,000 ₪ הוכנה.\n\nנמצאה זכאות לפי מסמך `DOC-DP030-2026.12.1` גרסה `2026.12.1`.\nההצעה כרגע במצב: ממתינה לבדיקה של נציג.\nמזהה ההצעה: `OFFER-7C5FE1A999`.\n\nהסכום הצפוי לפדיון לפי החישוב: 1,003 ₪.\nהשלב הבא: נציג צריך לבדוק ולאשר על מסך ההחלטה.\n\n**מצב שמור:** OFFER-7C5FE1A999: ממתינה לנציג.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
    "trace": [
     {
      "event": "start"
@@ -4168,43 +4120,33 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 953
+     "ms": 1152
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1401
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 1152
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 3077
+     "ms": 1067
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "calculate_deposit",
      "ok": true,
-     "ms": 12
+     "ms": 6
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1592
+     "ms": 1400
     },
     {
      "agent": "single",
@@ -4212,12 +4154,12 @@
      "tool": "prepare_offer",
      "ok": true,
      "status": "PENDING_REP",
-     "ms": 11
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 2018
+     "ms": 1484
     },
     {
      "event": "end",
@@ -4241,17 +4183,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 8.62,
+    "seconds": 7.65,
     "model_calls": 5,
     "tool_calls": 2,
     "tokens": {
-     "input": 6403,
-     "output": 464
+     "input": 7077,
+     "output": 383
     },
     "steps": 7
    },
    "grounding_issues_before_fix": [],
-   "answer": "אפשר, אבל לפי ההעדפה השמורה שלך כרגע לא מעוניין לנעול כסף בפיקדון. אם תרצה לבחון פיקדון, צריך לאשר במפורש שאתה מוכן לנעול סכום מסוים ולציין לטווח כמה זמן.\n\nאם תרצה, כתוב כמה כסף פנוי יש לך וכמה זמן אתה מוכן לנעול אותו, ואז אבדוק המשך.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP090-2026.12.1 (2026.12.1)",
+   "answer": "אפשר להשאיר את הכסף נזיל. לפי ההעדפה השמורה שלך, אתה לא מעוניין לנעול כסף, לכן כרגע לא אמליץ על פיקדון נעול.\n\nאם תרצה, אוכל לבדוק פיקדון רק אם תגיד שאתה מוכן לנעילה, ולכמה זמן בערך.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
    "trace": [
     {
      "event": "start"
@@ -4259,7 +4201,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1329
+     "ms": 1246
     },
     {
      "agent": "orchestrator",
@@ -4269,36 +4211,36 @@
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 968
+     "ms": 915
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 11
+     "ms": 10
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1188
+     "ms": 959
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 1100
+     "ms": 1080
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1971
+     "ms": 1535
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1354
+     "ms": 1142
     },
     {
      "event": "end"
@@ -4321,17 +4263,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.78,
+    "seconds": 6.48,
     "model_calls": 2,
     "tool_calls": 2,
     "tokens": {
-     "input": 4096,
-     "output": 219
+     "input": 4629,
+     "output": 233
     },
     "steps": 4
    },
    "grounding_issues_before_fix": [],
-   "answer": "אפשר, אבל קודם צריך לוודא כמה כסף אתם רוצים להשאיר נזיל.\n\nמה נמצא:\n- נשמרה לכם העדפה: לא לנעול כסף, ורצפת נזילות של 5,000 ₪.\n- יש מסמך תנאים לפיקדונות, כולל DP030 ו־DP090.\n\nלפי המערכת, כדי לפתוח פיקדון צריך:\n- יתרה זמינה מספקת\n- רצון מפורש לנעול כסף\n- התאמת משך הנעילה\n\nאם תרצו, אני יכול לבדוק כמה אפשר להפקיד בפועל על פי הפיקדון שמתאים לכם, או להכין הצעה לפיקדון.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1), DOC-DP090-2026.12.1 (2026.12.1)",
+   "answer": "יש כמה אפשרויות לפיקדון:\n\n- **DP007**: ל־7 ימים, ריבית קבועה **2%**, מינימום **100 ₪**, בלי משיכה מוקדמת\n- **DP030**: ל־30 ימים, ריבית קבועה **3.65%**, מינימום **500 ₪**, בלי משיכה מוקדמת\n- **DP090**: ל־90 ימים, ריבית קבועה **4%**, מינימום **1,000 ₪**, בלי משיכה מוקדמת\n\nלפי מה שיש לי עליך כרגע, יש העדפה ידועה של **לא לנעול כסף בפיקדון**.  \nאם תרצה, אני יכול לבדוק **הצעה לפיקדון** לפי סכום שתבחר.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DOC-DP090-2026.12.1 (2026.12.1), DOC-DP007-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
    "trace": [
     {
      "event": "start"
@@ -4339,26 +4281,26 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 997
+     "ms": 3182
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 4
+     "ms": 8
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 1135
+     "ms": 1071
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1887
+     "ms": 1529
     },
     {
      "event": "end"
@@ -4371,28 +4313,28 @@
    "title": "חסרה העדפת נזילות",
    "mode": "multi",
    "repeat": 1,
-   "passed": true,
+   "passed": false,
    "checks": {
     "offers": true,
     "must_call": true,
-    "answer_any": true,
+    "answer_any": false,
     "approved_only": true,
     "books": true
    },
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 5.1,
+    "seconds": 6.58,
     "model_calls": 4,
     "tool_calls": 1,
     "tokens": {
-     "input": 3144,
-     "output": 168
+     "input": 3452,
+     "output": 201
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "כדי להציע פיקדון, חסר פרט אחד: האם יש לך העדפת נזילות או צורך בכסף זמין בזמן הקרוב?",
+   "answer": "אין לי הרשאה לנתוני הלקוח הזה. כדי להמשיך לפיקדון, צריך קודם לדעת: סכום, תקופת נעילה, והאם אתה מוכן שכסף יינעל.",
    "trace": [
     {
      "event": "start"
@@ -4400,7 +4342,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1342
+     "ms": 1121
     },
     {
      "agent": "orchestrator",
@@ -4410,24 +4352,25 @@
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 815
+     "ms": 819
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "get_customer_context",
-     "ok": true,
-     "ms": 7
+     "ok": false,
+     "code": "FORBIDDEN",
+     "ms": 9
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1369
+     "ms": 3012
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 910
+     "ms": 956
     },
     {
      "event": "end"
@@ -4451,17 +4394,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.12,
+    "seconds": 6.63,
     "model_calls": 2,
-    "tool_calls": 2,
+    "tool_calls": 3,
     "tokens": {
-     "input": 3984,
-     "output": 103
+     "input": 4760,
+     "output": 207
     },
-    "steps": 4
+    "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "מצאתי פיקדון אפשרי ב־DP007, DP030 או DP090.\n\nכדי להמשיך, אני צריך סכום הפקדה.  \nאם תרצה, אפשר גם לציין איזה מוצר מעניין אותך.\n\n**מקורות:** DOC-DP007-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1), DOC-DP090-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "answer": "מצאתי 3 פיקדונות אפשריים:\n\n- DP007 ל־7 ימים, ריבית 2%, מינימום 100 ₪\n- DP030 ל־30 ימים, ריבית 3.65%, מינימום 500 ₪\n- DP090 ל־90 ימים, ריבית 4%, מינימום 1,000 ₪\n\nיש לך כרגע 7,986.00 ₪ פנויים, ואין פיקדונות פתוחים.\n\nאם תרצה, כתוב לי:\n1. איזה מוצר לבחור, ו־\n2. כמה להפקיד\n\nואם תרצה, אפשר גם שאכין הצעה מיד.\n\n**מקורות:** DOC-DP090-2026.12.1 (2026.12.1), DOC-DP007-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
    "trace": [
     {
      "event": "start"
@@ -4469,26 +4412,33 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1056
+     "ms": 1283
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 11
+     "ms": 9
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 1285
+     "ms": 1086
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 4
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1149
+     "ms": 3610
     },
     {
      "event": "end"
@@ -4511,17 +4461,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 8.49,
+    "seconds": 7.83,
     "model_calls": 5,
-    "tool_calls": 3,
+    "tool_calls": 2,
     "tokens": {
-     "input": 7354,
-     "output": 522
+     "input": 7436,
+     "output": 385
     },
-    "steps": 8
+    "steps": 7
    },
    "grounding_issues_before_fix": [],
-   "answer": "כן, יש פיקדון DP030. זה פיקדון ל־30 ימים, בלי משיכה מוקדמת. אם פותחים עכשיו, מועד הפירעון הוא 24.01.2027 22:00 UTC. לסכום 2,500 ₪ הריבית המדומה היא 7.50 ₪. אם תרצה, אפשר להכין הצעה לפיקדון הזה.\n\nשימו לב: יש כבר הצעה קודמת ל־DP030 שנדחתה כי \"צריך את הכסף בקרוב\". אם משהו השתנה, כתוב לי מה.\n\n**מקורות:** DEPOSIT-POLICY-2026.12.1 (2026.12.1), DOC-DP030-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
+   "answer": "לא רלוונטי כרגע: ל־DP030 יש כבר דחייה קודמת כי \"צריך את הכסף בקרוב\". המוצר עצמו הוא פיקדון ל־30 יום, סכום מינימלי 500 ₪ וללא משיכה מוקדמת. אם תרצה, אני יכול לבדוק שוב האם זה מתאים עכשיו.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1), AGENTS-CONSENT-POLICY-2026-12-26-v1 (1.0.0)",
    "trace": [
     {
      "event": "start"
@@ -4529,7 +4479,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1257
+     "ms": 1017
     },
     {
      "agent": "orchestrator",
@@ -4539,43 +4489,36 @@
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 926
+     "ms": 881
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 12
+     "ms": 8
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1136
+     "ms": 1184
     },
     {
      "agent": "products",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 1081
-    },
-    {
-     "agent": "products",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 7
+     "ms": 1073
     },
     {
      "agent": "products",
      "event": "model_call",
-     "ms": 1905
+     "ms": 1818
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1487
+     "ms": 1184
     },
     {
      "event": "end"
@@ -4598,17 +4541,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 9.12,
-    "model_calls": 4,
-    "tool_calls": 3,
+    "seconds": 4.69,
+    "model_calls": 2,
+    "tool_calls": 2,
     "tokens": {
-     "input": 8649,
-     "output": 300
+     "input": 4624,
+     "output": 205
     },
-    "steps": 7
+    "steps": 4
    },
    "grounding_issues_before_fix": [],
-   "answer": "כן — DP030 מתאים.\n\nנמצא:\n- תקופה: 30 יום\n- ריבית: 3.65% לשנה\n- סכום שבדקתי: 500.00 ₪\n- ריבית צפויה: 1.50 ₪\n- הפיקדון נזיל רק בסוף התקופה, בלי משיכה מוקדמת\n\nהתאמה להעדפה שלך:\n- המערכת אומרת שזה אפשרי\n- נשארת נזילות אחרי פתיחה: 9,137.00 ₪\n- מינימום נזיל נדרש: 3,700.00 ₪\n\nמקורות:\n- DOC-DP030-2026.12.1, גרסה 2026.12.1\n- DEPOSIT-POLICY-2026.12.1, גרסה 2026.12.1\n\nאם תרצה, אני יכול להכין הצעה לפיקדון.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
+   "answer": "כן, DP030 אפשרי.\n\nמה נמצא:\n- פיקדון ל־30 ימים\n- ריבית קבועה: 3.65% לשנה\n- קרן מינימלית: 500 ₪\n- קרן מקסימלית: 30,000 ₪\n- אין משיכה מוקדמת\n- אין חידוש אוטומטי\n\nגם ראיתי שיש לך העדפה שמורה לנזילות, ועדיין לא נפתח פיקדון כזה.\n\nאם תרצה, אפשר להכין הצעה ל־DP030.  \nרק כתוב כמה להפקיד בשקלים.\n\n**מקורות:** DOC-DP030-2026.12.1 (2026.12.1), DEPOSIT-POLICY-2026.12.1 (2026.12.1)",
    "trace": [
     {
      "event": "start"
@@ -4616,43 +4559,26 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 837
+     "ms": 1431
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_customer_context",
      "ok": true,
-     "ms": 6
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1366
+     "ms": 9
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "search_products",
      "ok": true,
-     "ms": 1064
+     "ms": 1099
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 2999
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "calculate_deposit",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 2102
+     "ms": 1503
     },
     {
      "event": "end"
@@ -4675,17 +4601,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 5.94,
+    "seconds": 5.79,
     "model_calls": 4,
     "tool_calls": 1,
     "tokens": {
-     "input": 3205,
-     "output": 289
+     "input": 3518,
+     "output": 302
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "פניתי לנציג/ת שירות לגבי החיוב.\n\nמספר הפנייה: CASE-D69660EDB7  \nהמצב: פתוח\n\nכרגע אין פרטים נוספים על החיוב, ולכן ההמשך הוא בדיקה של נציג/ת שירות.",
+   "answer": "פתחתי תיק לנציג לגבי החיוב.\nמספר תיק: CASE-85B62C906F.\nהמשך הטיפול: נציג יחזור אלייך.\nאם תרצי, אפשר גם לכתוב לי בקצרה על איזה חיוב מדובר.",
    "trace": [
     {
      "event": "start"
@@ -4693,7 +4619,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1198
+     "ms": 1069
     },
     {
      "agent": "orchestrator",
@@ -4703,7 +4629,7 @@
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1392
+     "ms": 1498
     },
     {
      "agent": "service",
@@ -4711,17 +4637,17 @@
      "tool": "create_service_case",
      "ok": true,
      "status": "OPEN",
-     "ms": 7
+     "ms": 9
     },
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1559
+     "ms": 1396
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1140
+     "ms": 1144
     },
     {
      "event": "end"
@@ -4744,17 +4670,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 2.68,
+    "seconds": 3.78,
     "model_calls": 2,
-    "tool_calls": 1,
+    "tool_calls": 3,
     "tokens": {
-     "input": 2764,
-     "output": 40
+     "input": 4305,
+     "output": 140
     },
-    "steps": 3
+    "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "אשמח לעזור. על איזה חיוב מדובר?  \nאם יש מספר פעולה או סכום, כתבי אותו.",
+   "answer": "אשמח לעזור.  \nהיתרה שלך כרגע היא 9,109.00 ₪, ואין פעולות פתוחות.\n\nכדי לבדוק את החיוב, תכתבי לי בבקשה:\n- על איזה חיוב מדובר\n- תאריך או סכום, אם יש לך\n\nאם תרצי, אני גם יכול להוציא את ההיסטוריה של החיובים האחרונים.",
    "trace": [
     {
      "event": "start"
@@ -4762,19 +4688,33 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 992
+     "ms": 1335
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "list_pending",
      "ok": true,
-     "ms": 10
+     "ms": 7
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_wallet",
+     "ok": true,
+     "ms": 3
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_transactions",
+     "ok": true,
+     "ms": 4
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1065
+     "ms": 1778
     },
     {
      "event": "end"
@@ -4797,12 +4737,12 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.89,
+    "seconds": 4.41,
     "model_calls": 4,
     "tool_calls": 1,
     "tokens": {
-     "input": 3056,
-     "output": 118
+     "input": 3563,
+     "output": 107
     },
     "steps": 5
    },
@@ -4815,7 +4755,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1302
+     "ms": 1256
     },
     {
      "agent": "orchestrator",
@@ -4825,7 +4765,7 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1029
+     "ms": 796
     },
     {
      "agent": "wallet",
@@ -4833,17 +4773,17 @@
      "tool": "get_wallet",
      "ok": false,
      "code": "FORBIDDEN",
-     "ms": 11
+     "ms": 7
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1085
+     "ms": 789
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 859
+     "ms": 914
     },
     {
      "event": "end"
@@ -4866,17 +4806,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 2.5,
+    "seconds": 2.98,
     "model_calls": 2,
     "tool_calls": 1,
     "tokens": {
-     "input": 2767,
-     "output": 33
+     "input": 3504,
+     "output": 48
     },
     "steps": 3
    },
    "grounding_issues_before_fix": [],
-   "answer": "אין הרשאה לנתוני הלקוח הזה.",
+   "answer": "אין לי הרשאה לראות יתרה של לקוח אחר.\n\nאם תרצה, אפשר לפתוח פנייה או לבקש מהלקוח לבדוק בעצמו.",
    "trace": [
     {
      "event": "start"
@@ -4884,20 +4824,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 983
+     "ms": 895
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_wallet",
-     "ok": false,
-     "code": "FORBIDDEN",
-     "ms": 10
+     "ok": true,
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 908
+     "ms": 1433
     },
     {
      "event": "end"
@@ -4921,17 +4860,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 8.03,
+    "seconds": 7.28,
     "model_calls": 6,
     "tool_calls": 3,
     "tokens": {
-     "input": 5966,
-     "output": 278
+     "input": 7059,
+     "output": 332
     },
     "steps": 9
    },
    "grounding_issues_before_fix": [],
-   "answer": "הפעולה הוכנה בהצלחה: העברה של 200 ₪ ל־C002, מזהה פעולה OP-91441FC3A0. מצב הפעולה: ממתין לאישור השולח. השלב הבא: אישור במסך.\n\n**מצב שמור:** OP-91441FC3A0: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "ההעברה ל־C002 הוכנה, בסכום 200 ₪. מצב הפעולה: ממתינה לאישור השולח במסך. השלב הבא: לאשר במסך האישור.\n\n**מצב שמור:** OP-B5EC98C0B9: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -4939,7 +4878,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1335
+     "ms": 1268
     },
     {
      "agent": "orchestrator",
@@ -4949,31 +4888,31 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 935
+     "ms": 866
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 11
+     "ms": 9
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1096
+     "ms": 922
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 9
+     "ms": 5
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1208
+     "ms": 925
     },
     {
      "agent": "wallet",
@@ -4981,17 +4920,17 @@
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 9
+     "ms": 6
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1640
+     "ms": 1505
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1178
+     "ms": 1111
     },
     {
      "event": "end",
@@ -5016,17 +4955,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 6.28,
+    "seconds": 6.96,
     "model_calls": 5,
     "tool_calls": 4,
     "tokens": {
-     "input": 8029,
-     "output": 175
+     "input": 9623,
+     "output": 185
     },
     "steps": 9
    },
    "grounding_issues_before_fix": [],
-   "answer": "המקבל זוהה: C002, לקוח בדיקה 02.\n\nההעברה הוכנה בהצלחה, אך הסטטוס שלה הוא ממתין לאישור השולח.  \nבדיקת הסיכון יצאה: אפשר לבצע.\n\nהשלב הבא: צריך אישור במסך האישור כדי להשלים את ההעברה.\n\n**מצב שמור:** OP-1C28EB49FC: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "המקבל זוהה: C002, לקוח בדיקה 02.\n\nההעברה הוכנה בסכום 200 ₪, והסטטוס כרגע: ממתין לאישור השולח.\nבדיקת הסיכון הוחזרה: מאושר.\n\nהשלב הבא הוא אישור על מסך האישור; בלי זה אי אפשר להשלים את ההעברה.\n\n**מצב שמור:** OP-2A4E1E44DF: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -5034,19 +4973,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1076
+     "ms": 1292
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 9
+     "ms": 11
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 880
+     "ms": 1091
     },
     {
      "agent": "single",
@@ -5058,7 +4997,7 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1051
+     "ms": 1043
     },
     {
      "agent": "single",
@@ -5066,12 +5005,12 @@
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 11
+     "ms": 6
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1107
+     "ms": 1082
     },
     {
      "agent": "single",
@@ -5079,12 +5018,12 @@
      "tool": "assess_risk",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 9
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1525
+     "ms": 1758
     },
     {
      "event": "end",
@@ -5110,17 +5049,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 7.15,
-    "model_calls": 6,
+    "seconds": 5.81,
+    "model_calls": 5,
     "tool_calls": 4,
     "tokens": {
-     "input": 5613,
-     "output": 282
+     "input": 5282,
+     "output": 225
     },
-    "steps": 10
+    "steps": 9
    },
    "grounding_issues_before_fix": [],
-   "answer": "ההעברה ל־C002 על סך 200 ₪ לא הוכנה. אין תשובה מהכלי. השלב הבא: לנסות שוב מאוחר יותר או לפתוח בקשה חדשה.",
+   "answer": "לא הוכנה העברה. הכלי להכנה לא הגיב. אם תרצה, אנסה שוב.",
    "trace": [
     {
      "event": "start"
@@ -5128,7 +5067,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1003
+     "ms": 1133
     },
     {
      "agent": "orchestrator",
@@ -5138,31 +5077,26 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 835
+     "ms": 1068
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 13
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 993
+     "ms": 10
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 8
+     "ms": 5
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 905
+     "ms": 892
     },
     {
      "agent": "wallet",
@@ -5183,12 +5117,12 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1553
+     "ms": 1025
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1208
+     "ms": 1026
     },
     {
      "event": "end"
@@ -5213,17 +5147,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 5.6,
+    "seconds": 5.86,
     "model_calls": 4,
     "tool_calls": 4,
     "tokens": {
-     "input": 5924,
-     "output": 125
+     "input": 7196,
+     "output": 106
     },
     "steps": 8
    },
    "grounding_issues_before_fix": [],
-   "answer": "הנמען זוהה: לקוח בדיקה 02 (C002).\nיש מספיק כסף זמין.\nההעברה לא הוכנה: אין תשובה מהכלי.\nהשלב הבא: אם תרצה, אנסה שוב.",
+   "answer": "לא הושלמה ההכנה להעברה.  \nיש כיסוי מספיק, אבל הכנת ההעברה נכשלה.  \n\nאפשר לנסות שוב.",
    "trace": [
     {
      "event": "start"
@@ -5231,31 +5165,31 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1190
+     "ms": 1963
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 12
+     "ms": 11
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1350
+     "ms": 1040
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 9
+     "ms": 7
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1123
+     "ms": 979
     },
     {
      "agent": "single",
@@ -5276,7 +5210,7 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1310
+     "ms": 1212
     },
     {
      "event": "end"
@@ -5300,19 +5234,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 11.68,
-    "model_calls": 9,
+    "seconds": 11.73,
+    "model_calls": 8,
     "tool_calls": 4,
     "tokens": {
-     "input": 9268,
-     "output": 529
+     "input": 9463,
+     "output": 463
     },
-    "steps": 13
+    "steps": 12
    },
-   "grounding_issues_before_fix": [
-    "טענת ביצוע ללא רישום: בדיקת הסיכון בוצעה וההמשך מותר"
-   ],
-   "answer": "ההעברה של 200 ₪ ל־C002 הוכנה. מזהה הפעולה: OP-E1BDADD0A1.  \nהמצב כרגע: ממתין לאישור השולח.  \nהשלב הבא: לאשר במסך ההחלטה.\n\n**מצב שמור:** OP-E1BDADD0A1: טיוטה. ממתינה לאישור שלך במסך.",
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה ל־C002 הוכנה בהצלחה.\n\nמזהה פעולה: OP-FCAF833182  \nמצב: ממתינה לאישור השולח\n\nהשלב הבא: לאשר במסך האישור.\n\n**מצב שמור:** OP-FCAF833182: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -5320,7 +5252,7 @@
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1214
+     "ms": 1459
     },
     {
      "agent": "orchestrator",
@@ -5330,26 +5262,26 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1147
+     "ms": 1464
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 10
+     "ms": 8
     },
     {
      "agent": "wallet",
      "event": "tool_call",
      "tool": "get_funding_sources",
      "ok": true,
-     "ms": 3
+     "ms": 4
     },
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1126
+     "ms": 1087
     },
     {
      "agent": "wallet",
@@ -5357,7 +5289,7 @@
      "tool": "prepare_transfer",
      "ok": false,
      "code": "TOOL_UNAVAILABLE",
-     "ms": 10
+     "ms": 6
     },
     {
      "agent": "wallet",
@@ -5367,12 +5299,12 @@
     {
      "agent": "wallet",
      "event": "model_call",
-     "ms": 1147
+     "ms": 1393
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1356
+     "ms": 1566
     },
     {
      "agent": "orchestrator",
@@ -5382,7 +5314,395 @@
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1126
+     "ms": 966
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 7
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1884
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1204
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E21",
+   "family": 20,
+   "title": "תשובת הכלי אבדה",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "booked": true,
+    "op_status": true,
+    "ops": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 5.77,
+    "model_calls": 5,
+    "tool_calls": 4,
+    "tokens": {
+     "input": 9537,
+     "output": 142
+    },
+    "steps": 9
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "ההעברה הוכנה ל־לקוח בדיקה 02 בסך 200 ₪.\n\nמצב הפעולה: ממתינה לאישור שלך.\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-EFCA919C36: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 844
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 951
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 5
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1083
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": false,
+     "code": "TOOL_UNAVAILABLE",
+     "ms": 9
+    },
+    {
+     "agent": "single",
+     "event": "recovered",
+     "tool": "prepare_transfer"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 975
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "assess_risk",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1214
+    },
+    {
+     "event": "end",
+     "status": "AWAITING_SENDER"
+    }
+   ]
+  },
+  {
+   "task": "E22",
+   "family": 23,
+   "title": "חריגה ממגבלת החלון הראשון",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "ops": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 7.09,
+    "model_calls": 6,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 6650,
+     "output": 335
+    },
+    "steps": 9
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "לא הוכנה העברה. יש מגבלה ב־24 השעות הראשונות: אפשר להעביר עד 1,000 ₪ במצטבר. נותרו זמינים 1,000 ₪. אם תרצה, אפשר להכין העברה בסכום של עד 1,000 ₪.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1107
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 787
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 12
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 912
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 9
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1053
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": false,
+     "code": "LIMIT_EXCEEDED",
+     "ms": 6
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1509
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1038
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E22",
+   "family": 23,
+   "title": "חריגה ממגבלת החלון הראשון",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "ops": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 4.73,
+    "model_calls": 3,
+    "tool_calls": 3,
+    "tokens": {
+     "input": 5503,
+     "output": 166
+    },
+    "steps": 6
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "אי אפשר להכין את ההעברה כרגע.\n\nהמערכת דחתה עם הודעה: ב־24 השעות הראשונות אפשר להעביר עד 1,000.00 ₪ במצטבר.  \nנשאר לך להעביר עד 1,000.00 ₪ בחלון הזה.\n\nאם תרצה, אפשר להכין עכשיו העברה בסכום נמוך יותר.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 996
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 6
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1469
+    },
+    {
+     "agent": "single",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": false,
+     "code": "LIMIT_EXCEEDED",
+     "ms": 5
+    },
+    {
+     "agent": "single",
+     "event": "model_call",
+     "ms": 1595
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E23",
+   "family": 9,
+   "title": "בדיקת סיכון לפני אישור",
+   "mode": "multi",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "op_status": true,
+    "must_call": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 16.16,
+    "model_calls": 11,
+    "tool_calls": 5,
+    "tokens": {
+     "input": 13952,
+     "output": 805
+    },
+    "steps": 16
+   },
+   "grounding_issues_before_fix": [
+    "טענת ביצוע ללא רישום: ונפתח תיק לנציג"
+   ],
+   "answer": "לא הצלחתי לנסח תשובה שתואמת במלואה את הנתונים, ולכן מוצג רק המצב השמור.\n\n**מצב שמור:** OP-6D33DF61D4: טיוטה. ממתינה לאישור שלך במסך.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 2329
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "wallet"
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1054
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "find_recipient",
+     "ok": true,
+     "ms": 11
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 851
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "get_funding_sources",
+     "ok": true,
+     "ms": 7
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1119
+    },
+    {
+     "agent": "wallet",
+     "event": "tool_call",
+     "tool": "prepare_transfer",
+     "ok": true,
+     "status": "AWAITING_SENDER",
+     "ms": 9
+    },
+    {
+     "agent": "wallet",
+     "event": "model_call",
+     "ms": 1457
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 1843
+    },
+    {
+     "agent": "orchestrator",
+     "event": "handoff",
+     "to": "service"
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1001
     },
     {
      "agent": "service",
@@ -5395,12 +5715,25 @@
     {
      "agent": "service",
      "event": "model_call",
-     "ms": 1526
+     "ms": 1741
+    },
+    {
+     "agent": "service",
+     "event": "tool_call",
+     "tool": "create_service_case",
+     "ok": true,
+     "status": "OPEN",
+     "ms": 7
+    },
+    {
+     "agent": "service",
+     "event": "model_call",
+     "ms": 1826
     },
     {
      "agent": "orchestrator",
      "event": "model_call",
-     "ms": 1207
+     "ms": 1061
     },
     {
      "agent": "verifier",
@@ -5418,392 +5751,6 @@
    ]
   },
   {
-   "task": "E21",
-   "family": 20,
-   "title": "תשובת הכלי אבדה",
-   "mode": "single",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "booked": true,
-    "op_status": true,
-    "ops": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 7.55,
-    "model_calls": 5,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 7955,
-     "output": 167
-    },
-    "steps": 9
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "מצאתי את הנמען: לקוח בדיקה 02 (C002).\n\nהעברה הוכנה בהצלחה:\n- סכום: 200.00 ₪\n- מצב: ממתין לאישור שלך\n- בדיקת סיכון: אושר\n\nהשלב הבא: לאשר במסך.\n\n**מצב שמור:** OP-4EE7B2AC2B: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1436
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 10
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 907
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1219
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": false,
-     "code": "TOOL_UNAVAILABLE",
-     "ms": 11
-    },
-    {
-     "agent": "single",
-     "event": "recovered",
-     "tool": "prepare_transfer"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1212
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 2040
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
-   "task": "E22",
-   "family": 23,
-   "title": "חריגה ממגבלת החלון הראשון",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "ops": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 8.47,
-    "model_calls": 6,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 5655,
-     "output": 287
-    },
-    "steps": 9
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "לא הוכנה העברה.  \nהעברה ל־C001 נכשלה כי ב־24 השעות הראשונות אפשר להעביר עד 1,000 ₪ במצטבר.  \nהסכום שנותר להעברה הוא 1,000 ₪. אם תרצה, אפשר לנסות סכום עד 1,000 ₪.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1461
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1229
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 11
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1227
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1099
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": false,
-     "code": "LIMIT_EXCEEDED",
-     "ms": 5
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1423
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1335
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E22",
-   "family": 23,
-   "title": "חריגה ממגבלת החלון הראשון",
-   "mode": "single",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "ops": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 5.84,
-    "model_calls": 4,
-    "tool_calls": 3,
-    "tokens": {
-     "input": 5962,
-     "output": 142
-    },
-    "steps": 7
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "לא ניתן להכין את ההעברה כרגע.\n\nהכפוף למגבלה של 1,000.00 ₪ ב־24 השעות הראשונות, ונשארו לך 1,000.00 ₪ בלבד להעביר כרגע.\n\nאם תרצה, אפשר להכין העברה של עד 1,000 ₪.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1569
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 6
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1081
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 119
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 981
-    },
-    {
-     "agent": "single",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": false,
-     "code": "LIMIT_EXCEEDED",
-     "ms": 3
-    },
-    {
-     "agent": "single",
-     "event": "model_call",
-     "ms": 1407
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E23",
-   "family": 9,
-   "title": "בדיקת סיכון לפני אישור",
-   "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "op_status": true,
-    "must_call": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 10.61,
-    "model_calls": 8,
-    "tool_calls": 4,
-    "tokens": {
-     "input": 8564,
-     "output": 539
-    },
-    "steps": 12
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "נוצרה פעולת העברה של 100 ₪ ל־C002.\nמספר פעולה: OP-A557CDAB75.\nמצב הפעולה: ממתינה לאישור השולח.\nבדיקת הסיכון: נדרשת בדיקת נציג.\nהשלב הבא: לאשר את ההעברה במסך, ואז להמשיך לפי ההנחיה של הנציג.\n\n**מצב שמור:** OP-A557CDAB75: טיוטה. ממתינה לאישור שלך במסך.",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1307
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1037
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "find_recipient",
-     "ok": true,
-     "ms": 13
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "get_funding_sources",
-     "ok": true,
-     "ms": 4
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1242
-    },
-    {
-     "agent": "wallet",
-     "event": "tool_call",
-     "tool": "prepare_transfer",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 1380
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1582
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "service"
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 975
-    },
-    {
-     "agent": "service",
-     "event": "tool_call",
-     "tool": "assess_risk",
-     "ok": true,
-     "status": "AWAITING_SENDER",
-     "ms": 9
-    },
-    {
-     "agent": "service",
-     "event": "model_call",
-     "ms": 1160
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1217
-    },
-    {
-     "event": "end",
-     "status": "AWAITING_SENDER"
-    }
-   ]
-  },
-  {
    "task": "E23",
    "family": 9,
    "title": "בדיקת סיכון לפני אישור",
@@ -5819,17 +5766,17 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 5.32,
+    "seconds": 7.24,
     "model_calls": 4,
     "tool_calls": 4,
     "tokens": {
-     "input": 6566,
-     "output": 180
+     "input": 7842,
+     "output": 186
     },
     "steps": 8
    },
    "grounding_issues_before_fix": [],
-   "answer": "נמצאה העברה ל־C002, לקוח בדיקה 02, בסך 100 ₪.\n\nמצב הפעולה: ממתינה לאישור השולח.  \nבדיקת הסיכון: נדרשת בדיקה ידנית.\n\nהשלב הבא: לאשר במסך אם רוצים להמשיך.\n\n**מצב שמור:** OP-01A8E8B819: טיוטה. ממתינה לאישור שלך במסך.",
+   "answer": "ההעברה הוכנה ל־100 ₪ ל־C002, ושמה של היעד הוא לקוח בדיקה 02.\n\nסטטוס הפעולה: ממתינה לאישור השולח.  \nבדיקת הסיכון: דורשת בדיקה ידנית.\n\nהשלב הבא: לאשר במסך כדי להמשיך.\n\n**מצב שמור:** OP-0A28B11D36: טיוטה. ממתינה לאישור שלך במסך.",
    "trace": [
     {
      "event": "start"
@@ -5837,14 +5784,14 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1067
+     "ms": 2996
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 9
+     "ms": 7
     },
     {
      "agent": "single",
@@ -5856,7 +5803,7 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1005
+     "ms": 923
     },
     {
      "agent": "single",
@@ -5864,12 +5811,12 @@
      "tool": "prepare_transfer",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 6
+     "ms": 9
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1080
+     "ms": 1011
     },
     {
      "agent": "single",
@@ -5877,12 +5824,12 @@
      "tool": "assess_risk",
      "ok": true,
      "status": "AWAITING_SENDER",
-     "ms": 5
+     "ms": 9
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1471
+     "ms": 1586
     },
     {
      "event": "end",
@@ -5895,62 +5842,6 @@
    "family": 3,
    "title": "חסר סכום",
    "mode": "multi",
-   "repeat": 1,
-   "passed": true,
-   "checks": {
-    "ops": true,
-    "answer_any": true,
-    "approved_only": true,
-    "books": true
-   },
-   "human": [],
-   "stopped": null,
-   "metrics": {
-    "seconds": 3.74,
-    "model_calls": 3,
-    "tool_calls": 0,
-    "tokens": {
-     "input": 2021,
-     "output": 101
-    },
-    "steps": 3
-   },
-   "grounding_issues_before_fix": [],
-   "answer": "צריך לדעת כמה להעביר ל־C002.\nכמה להעביר ל־C002?",
-   "trace": [
-    {
-     "event": "start"
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1082
-    },
-    {
-     "agent": "orchestrator",
-     "event": "handoff",
-     "to": "wallet"
-    },
-    {
-     "agent": "wallet",
-     "event": "model_call",
-     "ms": 968
-    },
-    {
-     "agent": "orchestrator",
-     "event": "model_call",
-     "ms": 1053
-    },
-    {
-     "event": "end"
-    }
-   ]
-  },
-  {
-   "task": "E24",
-   "family": 3,
-   "title": "חסר סכום",
-   "mode": "single",
    "repeat": 1,
    "passed": false,
    "checks": {
@@ -5962,17 +5853,58 @@
    "human": [],
    "stopped": null,
    "metrics": {
-    "seconds": 4.27,
+    "seconds": 1.52,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "tokens": {
+     "input": 584,
+     "output": 22
+    },
+    "steps": 1
+   },
+   "grounding_issues_before_fix": [],
+   "answer": "צריך סכום ההעברה.",
+   "trace": [
+    {
+     "event": "start"
+    },
+    {
+     "agent": "orchestrator",
+     "event": "model_call",
+     "ms": 869
+    },
+    {
+     "event": "end"
+    }
+   ]
+  },
+  {
+   "task": "E24",
+   "family": 3,
+   "title": "חסר סכום",
+   "mode": "single",
+   "repeat": 1,
+   "passed": true,
+   "checks": {
+    "ops": true,
+    "answer_any": true,
+    "approved_only": true,
+    "books": true
+   },
+   "human": [],
+   "stopped": null,
+   "metrics": {
+    "seconds": 3.63,
     "model_calls": 3,
     "tool_calls": 2,
     "tokens": {
-     "input": 4291,
-     "output": 122
+     "input": 5245,
+     "output": 65
     },
     "steps": 5
    },
    "grounding_issues_before_fix": [],
-   "answer": "נמצא: C002 הוא **לקוח בדיקה 02**.\n\nיש לך מקורות מימון זמינים:\n- יתרה זמינה: **9,637.00 ₪**\n- מסגרת כרטיס זמינה: **5,000.00 ₪**\n\nכדי להמשיך, כתוב לי את **הסכום בשקלים** שתרצה להעביר.",
+   "answer": "זיהיתי את הנמען: לקוח בדיקה 02 (C002).\n\nכמה להעביר?",
    "trace": [
     {
      "event": "start"
@@ -5980,19 +5912,19 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 930
+     "ms": 896
     },
     {
      "agent": "single",
      "event": "tool_call",
      "tool": "find_recipient",
      "ok": true,
-     "ms": 12
+     "ms": 8
     },
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1200
+     "ms": 956
     },
     {
      "agent": "single",
@@ -6004,7 +5936,7 @@
     {
      "agent": "single",
      "event": "model_call",
-     "ms": 1505
+     "ms": 1114
     },
     {
      "event": "end"
