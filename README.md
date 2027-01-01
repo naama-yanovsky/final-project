@@ -67,7 +67,7 @@ python -m eval.run_eval           # ההשוואה המלאה, קריאות בת
 
 ## הדגמה
 
-קישור לסרטון: _להוסיף_
+[צפייה בסרטון ההדגמה](https://drive.google.com/file/d/1HOT6i_b1irz5uJey6vXHzJkicwcuQuvk/view?usp=sharing), 3:14 דקות, עם כתוביות. התסריט נמצא ב־`docs/demo_script.md`.
 
 ## מגבלות ידועות
 
